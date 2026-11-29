@@ -35,7 +35,7 @@ Dopo aver modificato testi, header, footer o form, rieseguire il comando e pubbl
 
 ## Form di contatto
 
-Il form invia le richieste alla funzione `api/contact.js`, che Vercel pubblica come `/api/contact`. La funzione spedisce ogni richiesta dalla casella **merkornsh@gmail.com** alla stessa casella, tramite il server SMTP di Gmail. Rispondendo all'email si risponde direttamente a chi ha scritto.
+Il form invia le richieste alla funzione `api/contact.js`, che Vercel pubblica come `/api/contact`. La funzione spedisce ogni richiesta dalla casella **merkornsh@gmail.com** a **info@merkorn.com**, tramite il server SMTP di Gmail. Per cambiare la casella che riceve basta impostare su Vercel la variabile `MAIL_TO`. Rispondendo all'email si risponde direttamente a chi ha scritto.
 
 Configurazione, da fare una sola volta:
 
