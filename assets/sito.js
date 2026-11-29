@@ -3,7 +3,8 @@
 (() => {
   // Every request from the contact form reaches this inbox: through the site's own mail function
   // (api/contact.js, sent from Gmail) and, if that fails, through FormSubmit.
-  const INBOX = 'merkornsh@gmail.com';
+  const INBOX = 'merkornsh@gmail.com';   // where the backup service delivers (already activated)
+  const SHOWN = 'info@merkorn.com';      // the address people see and write to
   const ENDPOINT = '/api/contact';
   const BACKUP = 'https://formsubmit.co/ajax/' + INBOX;
 
@@ -172,10 +173,10 @@
         const text = Object.entries(data).filter(([k, v]) => k[0] !== '_' && k !== 'Pagina' && v).map(([k, v]) => k + ': ' + v).join('\n');
         const mail = document.createElement('a');
         mail.className = 'mail-fallback';
-        mail.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(text);
+        mail.href = 'mailto:' + SHOWN + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(text);
         mail.textContent = 'Invia la richiesta via email';
         status.className = 'status ko';
-        status.textContent = 'Il servizio di invio non ha risposto, i dati che hai inserito sono ancora nel modulo. Puoi inviare la stessa richiesta con il tuo programma di posta, a ' + INBOX + '. ';
+        status.textContent = 'Il servizio di invio non ha risposto, i dati che hai inserito sono ancora nel modulo. Puoi inviare la stessa richiesta con il tuo programma di posta, a ' + SHOWN + '. ';
         status.appendChild(mail);
       } finally {
         clearTimeout(timeout); clearTimeout(slow);

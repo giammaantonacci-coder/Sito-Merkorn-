@@ -1,6 +1,6 @@
 """Testi legali (privacy e cookie policy), invariati rispetto alla versione precedente del sito."""
 
-PRIVACY_DOC = """<div><h2>Titolare del trattamento</h2><p>MERKORN S.R.L.S., partita IVA e codice fiscale 03494760733, con sede in Via Carlo Alberto della Chiesa 12, 74017 Mottola (TA). Per qualsiasi richiesta sui vostri dati potete scrivere a <a href="mailto:merkornsh@gmail.com">merkornsh@gmail.com</a>.</p></div>
+PRIVACY_DOC = """<div><h2>Titolare del trattamento</h2><p>MERKORN S.R.L.S., partita IVA e codice fiscale 03494760733, con sede in Via Carlo Alberto della Chiesa 12, 74017 Mottola (TA). Per qualsiasi richiesta sui vostri dati potete scrivere a <a href="mailto:info@merkorn.com">info@merkorn.com</a>.</p></div>
       <div><h2>Dati che trattiamo</h2>
         <ul>
           <li><b>Dati di navigazione.</b> Per mostrare il sito il server registra dati tecnici come indirizzo IP, tipo di browser, pagina richiesta, data e ora. Servono al funzionamento e alla sicurezza del sito e non vengono usati per identificarvi.</li>
@@ -30,7 +30,7 @@ PRIVACY_DOC = """<div><h2>Titolare del trattamento</h2><p>MERKORN S.R.L.S., part
           <li>Dati di navigazione: per il tempo previsto dal fornitore di hosting per la sicurezza del servizio.</li>
           <li>Dati statistici: non oltre 14 mesi.</li>
         </ul></div>
-      <div><h2>I vostri diritti</h2><p>Potete chiedere l'accesso ai dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, opporvi al trattamento basato sul legittimo interesse e revocare il consenso in qualsiasi momento, senza conseguenze sui trattamenti già effettuati. Basta scrivere a <a href="mailto:merkornsh@gmail.com">merkornsh@gmail.com</a>. Avete anche il diritto di presentare reclamo al <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p></div>
+      <div><h2>I vostri diritti</h2><p>Potete chiedere l'accesso ai dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, opporvi al trattamento basato sul legittimo interesse e revocare il consenso in qualsiasi momento, senza conseguenze sui trattamenti già effettuati. Basta scrivere a <a href="mailto:info@merkorn.com">info@merkorn.com</a>. Avete anche il diritto di presentare reclamo al <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p></div>
       <div><h2>Decisioni automatizzate</h2><p>Non prendiamo decisioni basate unicamente su trattamenti automatizzati, compresa la profilazione.</p></div>
       <div><p class="updated">Ultimo aggiornamento: 29 settembre 2026.</p></div>"""
 
@@ -45,5 +45,5 @@ COOKIE_DOC = """<div><h2>Cosa sono i cookie</h2><p>I cookie sono piccoli file di
           <tbody><tr><td data-label="Nome">mk_consent</td><td data-label="Tipo">Tecnico</td><td data-label="Fornitore">Merkorn</td><td data-label="Finalità">Ricorda le scelte sui cookie</td><td data-label="Durata">6 mesi</td></tr><tr><td data-label="Nome">_ga</td><td data-label="Tipo">Statistico</td><td data-label="Fornitore">Google Analytics</td><td data-label="Finalità">Distingue le visite in forma aggregata</td><td data-label="Durata">6 mesi</td></tr><tr><td data-label="Nome">_ga_&lt;ID&gt;</td><td data-label="Tipo">Statistico</td><td data-label="Fornitore">Google Analytics</td><td data-label="Finalità">Mantiene lo stato della sessione di visita</td><td data-label="Durata">6 mesi</td></tr></tbody>
         </table></div></div>
       <div><h2>Come cambiare le scelte</h2><p>Potete modificare o revocare il consenso in qualsiasi momento da <button class="linkbtn" type="button" data-cookie-prefs>Preferenze cookie</button>, un link presente anche in fondo a ogni pagina. Potete inoltre cancellare o bloccare i cookie dalle impostazioni del browser. Chiudendo il banner con la X vengono mantenuti solo i cookie tecnici.</p></div>
-      <div><h2>Titolare</h2><p>MERKORN S.R.L.S., partita IVA e codice fiscale 03494760733, con sede in Via Carlo Alberto della Chiesa 12, 74017 Mottola (TA). Per domande: <a href="mailto:merkornsh@gmail.com">merkornsh@gmail.com</a>. Maggiori informazioni sul trattamento dei dati sono nella <a href="privacy.html">privacy policy</a>.</p></div>
+      <div><h2>Titolare</h2><p>MERKORN S.R.L.S., partita IVA e codice fiscale 03494760733, con sede in Via Carlo Alberto della Chiesa 12, 74017 Mottola (TA). Per domande: <a href="mailto:info@merkorn.com">info@merkorn.com</a>. Maggiori informazioni sul trattamento dei dati sono nella <a href="privacy.html">privacy policy</a>.</p></div>
       <div><p class="updated">Ultimo aggiornamento: 29 settembre 2026.</p></div>"""

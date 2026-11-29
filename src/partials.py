@@ -12,7 +12,7 @@ def asset(path):
     """Asset URL with a content hash, so browsers fetch the new file after every change."""
     digest = hashlib.sha1((ROOT / path).read_bytes()).hexdigest()[:10]
     return f"{path}?v={digest}"
-EMAIL = "merkornsh@gmail.com"
+EMAIL = "info@merkorn.com"
 # Google Tag Manager container. It loads only after consent to statistics cookies (see assets/consent.js).
 GTM_ID = "GTM-M62G6RPX"
 
