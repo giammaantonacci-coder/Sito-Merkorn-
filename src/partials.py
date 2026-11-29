@@ -1,6 +1,7 @@
 """Parti comuni a tutte le pagine: head con SEO e consenso, navigazione, form di contatto, footer."""
 
 import hashlib
+from datetime import date
 import json
 from pathlib import Path
 
@@ -91,7 +92,7 @@ def jsonld(path, title, description, extra=()):
         ORG,
         {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "Merkorn", "inLanguage": "it-IT", "publisher": {"@id": BASE + "/#org"}},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": description, "inLanguage": "it-IT",
-         "isPartOf": {"@id": BASE + "/#site"}, "about": {"@id": BASE + "/#org"}},
+         "isPartOf": {"@id": BASE + "/#site"}, "about": {"@id": BASE + "/#org"}, "dateModified": date.today().isoformat()},
     ]
     if path != "index.html":
         graph.append({"@type": "BreadcrumbList", "itemListElement": [

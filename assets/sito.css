@@ -424,3 +424,8 @@ p { margin: 0; }
 @media (max-width: 860px) {
   .spec-h { grid-template-columns: 40px 1fr; gap: 10px 16px; } .spec-h > div { grid-column: 2; }
 }
+
+/* ---- sourced figure under a section title ---- */
+.lead-stat { margin: 30px 0 0; max-width: 62ch; color: var(--muted); font-size: 16px; }
+.lead-stat b { color: var(--ink); font-weight: 600; }
+@media (min-width: 861px) { .who + .facts { margin-left: calc((100% - 30px) / 3 + 30px); } }

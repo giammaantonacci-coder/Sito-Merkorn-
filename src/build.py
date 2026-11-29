@@ -62,6 +62,8 @@ PHASES = [
 ]
 
 FAQ_HOME = [
+    ("Cosa fa Merkorn?",
+     "Merkorn è una software house di Mottola, in provincia di Taranto, che progetta e sviluppa software su misura per PMI e start up: gestionali, portali, piattaforme web e MVP. Lo stesso team segue analisi dei processi, design delle schermate, sviluppo e assistenza."),
     ("Cos'è un software su misura?",
      "È un programma progettato sui processi e sugli obiettivi di una sola azienda: un gestionale, un portale per clienti e fornitori, una piattaforma web. Segue il tuo modo di lavorare invece di imporne uno."),
     ("Cosa cambia con un software su misura?",
@@ -74,10 +76,16 @@ FAQ_HOME = [
      "Rilasciamo un pezzo alla volta, quindi le prime parti le usi già durante il progetto. La durata complessiva la fissiamo dopo l'analisi, nero su bianco."),
     ("Il software si collega ai programmi che usiamo già?",
      "Sì: contabilità, fatturazione elettronica, e-commerce, CRM. Ogni dato si scrive una volta sola."),
+    ("Cos'è un MVP?",
+     "MVP sta per minimum viable product: la versione più semplice di un prodotto che si può già mettere in mano ai primi utenti. Serve a capire se un'idea funziona prima di investire nello sviluppo completo; di solito si costruisce in poche settimane."),
     ("Lavorate solo in Puglia?",
      "Siamo a Mottola, in provincia di Taranto, e lavoriamo soprattutto in Puglia. Per il resto d'Italia il primo incontro si fa online."),
 ]
 FAQ_SERVIZI = [
+    ("Cos'è l'analisi dei processi aziendali?", "È lo studio di come lavora un'azienda, passaggio per passaggio, per capire dove si perde tempo o si sbaglia. Il risultato è una mappa del processo con i punti critici e le priorità di intervento, utile anche se poi non si sviluppa nessun software."),
+    ("Cos'è un software MES?", "MES sta per manufacturing execution system: è il software che collega la pianificazione alla produzione in reparto. Segue ordini di lavoro, avanzamento, materiali, tempi e qualità mentre la produzione è in corso."),
+    ("Cos'è l'OEE?", "OEE sta per overall equipment effectiveness ed è l'indicatore che misura quanto rende un impianto. Si calcola moltiplicando disponibilità, prestazioni e qualità: il 100% vuol dire produrre solo pezzi buoni, alla massima velocità, senza fermi."),
+    ("Cosa vuol dire tracciabilità industriale?", "Vuol dire poter ricostruire la storia di ogni lotto: materie prime usate, lavorazioni, macchine, operatori e cliente a cui è stato consegnato. Serve per la qualità, per i richiami e per molte certificazioni."),
     ("Si può partire da un solo reparto?", "Sì. Si parte da dove si perde più tempo e il resto si aggiunge dopo."),
     ("Potete importare i dati da Excel o dal vecchio programma?", "Sì. Importiamo anagrafiche, articoli e storici, dopo averli ripuliti da doppioni ed errori."),
     ("Cosa succede dopo il rilascio?", "Il software lo segue lo stesso team che l'ha costruito, con assistenza e aggiornamenti."),
@@ -428,7 +436,7 @@ HOME = f"""  <section class="hero">
   </section>
   <section class="sec">
     {sh('05 / Chi siamo', 'Da Mottola, per le PMI.')}
-    <div class="who"><span></span><div><p class="big">Prima veniamo a vedere come lavori. <span>Poi costruiamo il software attorno a te, con lo stesso team dal primo incontro all'assistenza.</span></p>
+    <div class="who"><span></span><div><p class="big">Merkorn è una software house di Mottola, in provincia di Taranto. <span>Progettiamo e sviluppiamo software su misura per PMI e start up, con lo stesso team dal primo incontro all'assistenza.</span></p>
       <div style="margin-top:30px"><a class="u" href="chi-siamo.html">Conosci il team</a></div></div></div>
   </section>
   <section class="sec">
@@ -480,6 +488,7 @@ SERVIZI = f"""{phero('Software su misura: <span>prima guardiamo come lavori</spa
 {caption('Servizi', 'Quattro servizi', 'Tre specializzazioni', 'Un solo team')}
   <section class="sec">
     {sh('01 / I problemi', 'Dove si blocca il software pronto.')}
+    <p class="lead-stat">Secondo l'Istat, nel 2025 solo il <b>37,3%</b> delle PMI italiane ha un livello alto di digitalizzazione (<a class="u" href="https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2025/" target="_blank" rel="noopener">Imprese e ICT, dicembre 2025</a>). Spesso il motivo non è la mancanza di programmi, ma programmi che non seguono il lavoro.</p>
     {numbered(SERV_PROBLEMS)}
   </section>
   <section class="sec">
@@ -546,6 +555,7 @@ CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Si
   <section class="sec">
     {sh('01 / Missione', 'Il digitale, comprensibile e utile.')}
     <div class="who"><span></span><p class="big">Troppi software vengono comprati e poi abbandonati. <span>Noi vogliamo il contrario: software che le persone delle PMI pugliesi usano volentieri, perché sono stati disegnati con loro e provati sul posto.</span></p></div>
+    <ul class="facts"><li><b>2026</b>anno di fondazione, a Mottola (TA)</li><li><b>4</b>ruoli in un solo team: commerciale, project management, design, sviluppo</li><li><b>1</b>team che segue il progetto dall'analisi all'assistenza</li></ul>
   </section>
   <section class="sec">
     {sh('02 / Il team', 'Le persone che seguono il tuo progetto.')}

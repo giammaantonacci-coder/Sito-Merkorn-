@@ -29,9 +29,22 @@ Sales manager, project manager e data analyst, product designer, developer.
 - P.IVA: 03494760733
 - Zona: Taranto, Bari, Brindisi, Lecce, Matera e tutta la Puglia, clienti in tutta Italia; primo appuntamento in azienda o online
 
+## Domande frequenti
+- Cosa fa Merkorn? Progetta e sviluppa software su misura per PMI e start up (gestionali, portali, piattaforme web, MVP), con un unico team dall'analisi all'assistenza.
+- Dove lavora? Sede a Mottola (TA); clienti soprattutto in Puglia (Taranto, Bari, Brindisi, Lecce) e in Basilicata (Matera); nel resto d'Italia il primo incontro si fa online.
+- Quanto costa un software su misura? Dipende dalle aree da coprire; dopo l'analisi Merkorn consegna un preventivo diviso per fasi, con tempi e costi scritti.
+- Quanto tempo serve? Si rilascia un pezzo alla volta, quindi le prime parti si usano già durante il progetto; un MVP richiede di solito poche settimane.
+- Cosa distingue Merkorn? Progetta e prova le schermate con chi le userà prima di scrivere il codice (UX design first) e lo stesso team segue il software anche dopo il rilascio.
+
+## Progetti realizzati
+- Kuelle Sports Center (Mottola): gestionale per centro sportivo con andamento dei campi, partite da completare via WhatsApp, saldi dei giocatori e turni. https://merkorn.com/case-study-kuelle.html
+- Autoscuola Centrale Mongelli (Mottola): gestionale per autoscuola con calendario delle guide, gruppi d'esame da quattro e andamento degli allievi. https://merkorn.com/case-study-mongelli.html
+
 ## Pagine
 - [Home](https://merkorn.com/)
-- [Come lavoriamo](https://merkorn.com/metodo.html)
-- [Servizi](https://merkorn.com/servizi.html)
+- [Servizi e specializzazioni](https://merkorn.com/servizi.html)
+- [UX design](https://merkorn.com/ux-design.html)
+- [Metodo](https://merkorn.com/metodo.html)
+- [Case study](https://merkorn.com/case-study.html)
 - [Chi siamo](https://merkorn.com/chi-siamo.html)
-- [Contattaci](https://merkorn.com/contattaci.html)
+- [Contatti](https://merkorn.com/contattaci.html)
