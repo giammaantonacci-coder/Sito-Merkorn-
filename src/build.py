@@ -20,8 +20,8 @@ SERVICES = [
      "Prima di scrivere codice seguiamo il lavoro in azienda e troviamo dove si ferma. Ti consegniamo la mappa dei processi, con i punti critici e da dove conviene partire.",
      ["Mappa del processo", "Punti critici", "Priorità di intervento"]),
     ("Software su misura",
-     "I programmi pronti ti chiedono di cambiare il tuo modo di lavorare, e le differenze le colmano le persone, a mano. Noi costruiamo il software sui tuoi processi: gestionali e portali collegati ai programmi che usi già.",
-     ["Gestionali", "Portali", "Integrazioni"]),
+     "I programmi pronti ti chiedono di cambiare il tuo modo di lavorare, e le differenze le colmano le persone, a mano. Noi costruiamo il software sui tuoi processi: gestionali, portali e piattaforme collegati ai programmi che usi già.",
+     ["Gestionali", "Portali", "Piattaforme web", "Integrazioni"]),
     ("UX/UI Design",
      "Un software scomodo viene aggirato con fogli Excel e appunti. Disegniamo le schermate prima del codice e le mettiamo alla prova con il tuo team, quando cambiarle costa ancora poco.",
      ["Prototipi cliccabili", "Test con il tuo team"]),
@@ -56,36 +56,36 @@ def specs():
 # the method: title, text, pattern shown by the sticky grid, result
 PHASES = [
     ("Capiamo come lavori", "Seguiamo il lavoro dove succede, dal magazzino all'ufficio, e troviamo dove si perde tempo.", "mosaic", "La mappa dei processi e da dove partire"),
-    ("Partiamo da basi solide", "Anagrafiche, utenti e documenti non vanno reinventati. Partiamo da moduli collaudati e investiamo dove la tua azienda è diversa dalle altre.", "drops", "La base del gestionale, con i tuoi dati dentro"),
+    ("Partiamo da basi solide", "Anagrafiche, utenti e documenti non vanno reinventati. Partiamo da moduli collaudati e investiamo dove la tua azienda è diversa dalle altre.", "drops", "La base del software, con i tuoi dati dentro"),
     ("Costruiamo le parti su misura", "Le funzioni che fanno la differenza arrivano una alla volta. Le provi mentre il progetto va avanti, non tutte insieme alla fine.", "wave", "Un pezzo funzionante a ogni rilascio"),
     ("Rendiamo i dati leggibili", "Un dato che non si legge non serve. Le schermate mettono davanti agli occhi quello che richiede attenzione.", "logo", "Decisioni prese su numeri aggiornati"),
 ]
 
 FAQ_HOME = [
-    ("Cos'è un software gestionale su misura?",
-     "È un gestionale progettato sui processi di una sola azienda. Segue il tuo modo di lavorare e riunisce tutti i dati in un unico posto."),
-    ("Cosa cambia con un gestionale su misura?",
-     "Vedi i dati di tutta l'azienda in un colpo d'occhio, risparmi tempo sulle operazioni ripetitive e prendi decisioni basate su numeri aggiornati."),
-    ("Quando conviene un gestionale personalizzato rispetto a uno pronto?",
-     "Quando accanto al gestionale torna fuori il foglio Excel. Se ti basta un programma pronto, te lo diciamo."),
-    ("Quanto costa un gestionale su misura?",
+    ("Cos'è un software su misura?",
+     "È un programma progettato sui processi e sugli obiettivi di una sola azienda: un gestionale, un portale per clienti e fornitori, una piattaforma web. Segue il tuo modo di lavorare invece di imporne uno."),
+    ("Cosa cambia con un software su misura?",
+     "Le operazioni ripetitive si fanno in meno passaggi, i dati stanno in un unico posto e le decisioni si prendono su numeri aggiornati."),
+    ("Quando conviene rispetto a un programma pronto?",
+     "Quando accanto al programma torna fuori il foglio Excel, o quando nessun prodotto sul mercato fa quello che ti serve. Se ti basta un programma pronto, te lo diciamo."),
+    ("Quanto costa un software su misura?",
      "Dipende da quante aree deve seguire. Dopo l'analisi ricevi un preventivo diviso per fasi: sai cosa paghi e cosa ricevi, prima di iniziare."),
-    ("Quanto tempo serve per sviluppare un gestionale personalizzato?",
+    ("Quanto tempo serve per sviluppare un software su misura?",
      "Rilasciamo un pezzo alla volta, quindi le prime parti le usi già durante il progetto. La durata complessiva la fissiamo dopo l'analisi, nero su bianco."),
-    ("Il gestionale si collega alla fatturazione elettronica e alla contabilità?",
-     "Sì, ai programmi che usi già. Ogni dato si scrive una volta sola."),
+    ("Il software si collega ai programmi che usiamo già?",
+     "Sì: contabilità, fatturazione elettronica, e-commerce, CRM. Ogni dato si scrive una volta sola."),
     ("Lavorate solo in Puglia?",
      "Siamo a Mottola, in provincia di Taranto, e lavoriamo soprattutto in Puglia. Per il resto d'Italia il primo incontro si fa online."),
 ]
 FAQ_SERVIZI = [
     ("Si può partire da un solo reparto?", "Sì. Si parte da dove si perde più tempo e il resto si aggiunge dopo."),
-    ("Potete importare i dati da Excel o dal vecchio gestionale?", "Sì. Importiamo anagrafiche, articoli e giacenze, dopo averli ripuliti da doppioni ed errori."),
+    ("Potete importare i dati da Excel o dal vecchio programma?", "Sì. Importiamo anagrafiche, articoli e storici, dopo averli ripuliti da doppioni ed errori."),
     ("Cosa succede dopo il rilascio?", "Il software lo segue lo stesso team che l'ha costruito, con assistenza e aggiornamenti."),
 ]
 FAQ_METODO = [
-    ("Quanto costa un gestionale su misura?", "Dipende da quante aree deve seguire. Dopo l'analisi ricevi un preventivo diviso per fasi: sai cosa paghi e cosa ricevi, prima di iniziare."),
+    ("Quanto costa un software su misura?", "Dipende da quante aree deve seguire. Dopo l'analisi ricevi un preventivo diviso per fasi: sai cosa paghi e cosa ricevi, prima di iniziare."),
     ("Quanto tempo serve?", "Rilasciamo un pezzo alla volta, quindi le prime parti le usi già durante il progetto. La durata complessiva la fissiamo dopo l'analisi, nero su bianco."),
-    ("Quando conviene rispetto a un programma pronto?", "Quando accanto al gestionale torna fuori il foglio Excel. Se ti basta un programma pronto, te lo diciamo."),
+    ("Quando conviene rispetto a un programma pronto?", "Quando accanto al programma torna fuori il foglio Excel. Se ti basta un programma pronto, te lo diciamo."),
 ]
 
 
@@ -304,7 +304,7 @@ def case_teaser(c, n=None):
 
 CASE_HERO = phero('Case study: <span>come lavoriamo</span>, progetto dopo progetto', "Le promesse le fanno tutti. Qui ti mostriamo due gestionali veri: i problemi da cui siamo partiti, come abbiamo lavorato e le schermate che li hanno risolti.", 'logo', 5, 3)
 CASE_HUB = f"""{CASE_HERO}
-{caption('Case study', 'Progetti reali', 'Mottola (TA)', 'Gestionali su misura')}
+{caption('Case study', 'Progetti reali', 'Mottola (TA)', 'Software su misura')}
   <section class="sec">
     {sh('01 / Il nostro approccio', 'Stesso metodo, soluzioni diverse.')}
     <div class="who"><span></span><p class="big">Un centro sportivo e un'autoscuola hanno poco in comune. <span>Eppure il lavoro parte sempre dallo stesso punto: vedere come si lavora ogni giorno, capire dove si perde tempo e costruire solo quello che serve.</span></p></div>
@@ -330,25 +330,25 @@ UX_IMPACT = [
     ("Meno errori", "Campi chiari e controlli al momento giusto: il dato entra corretto la prima volta, invece di essere corretto dopo."),
     ("Operativi prima", "Una schermata che si capisce da sola riduce la formazione. Chi arriva in azienda impara facendo, non leggendo un manuale."),
     ("Più tempo per il lavoro vero", "Meno passaggi per le operazioni di tutti i giorni. Ogni clic risparmiato si ripete decine di volte al giorno, per ogni persona."),
-    ("Lo usano davvero tutti", "Un gestionale scomodo viene aggirato con fogli Excel e appunti. Uno comodo viene usato da tutti, ed è l'unico modo per avere dati completi."),
+    ("Lo usano davvero tutti", "Un software scomodo viene aggirato con fogli Excel e appunti. Uno comodo viene usato da tutti, ed è l'unico modo per avere dati completi."),
 ]
 UX_COST = [
-    ("Doppio lavoro", "Lo stesso dato scritto nel gestionale, poi in un foglio Excel, poi in un messaggio. Ogni copia è un'occasione per sbagliare."),
+    ("Doppio lavoro", "Lo stesso dato scritto nel programma, poi in un foglio Excel, poi in un messaggio. Ogni copia è un'occasione per sbagliare."),
     ("Telefonate all'assistenza", "Se non è chiaro dove cliccare, qualcuno deve chiedere. Il tempo perso è doppio: di chi chiede e di chi risponde."),
     ("Resistenza al cambiamento", "Quando il nuovo programma è più difficile del vecchio metodo, le persone tornano al vecchio metodo. E l'investimento resta fermo."),
     ("Decisioni su dati incompleti", "Se l'inserimento è faticoso, i dati arrivano in ritardo o non arrivano. I numeri sulla schermata non raccontano più l'azienda."),
 ]
 UX_STEPS = [
-    ("Osserviamo sul posto", "Passiamo del tempo con chi userà il gestionale: in ufficio, in magazzino, alla reception. Guardiamo cosa fa davvero, non solo cosa dovrebbe fare."),
+    ("Osserviamo sul posto", "Passiamo del tempo con chi userà il software: in ufficio, in magazzino, alla reception. Guardiamo cosa fa davvero, non solo cosa dovrebbe fare."),
     ("Disegniamo i flussi", "Mettiamo in fila le operazioni di ogni giorno e togliamo i passaggi inutili, prima ancora di pensare alle schermate."),
     ("Proviamo un prototipo", "Prima di scrivere il codice, le schermate si possono cliccare. Le provi con il tuo team e cambiarle costa pochi minuti, non settimane."),
-    ("Miglioriamo con l'uso", "Dopo il rilascio raccogliamo dubbi e richieste di chi lavora ogni giorno con il gestionale, e lo rendiamo più semplice a ogni versione."),
+    ("Miglioriamo con l'uso", "Dopo il rilascio raccogliamo dubbi e richieste di chi lavora ogni giorno con il software, e lo rendiamo più semplice a ogni versione."),
 ]
 FAQ_UX = [
     ("Cos'è la UX?", "UX sta per user experience, l'esperienza di chi usa un prodotto. Nel software vuol dire progettare schermate e passaggi perché siano facili, veloci e senza errori per chi li usa ogni giorno."),
     ("Che differenza c'è tra UX e UI?", "La UX decide cosa c'è in una schermata e in che ordine si fanno le cose. La UI ne cura l'aspetto: colori, caratteri, icone. Servono entrambe, ma si parte sempre dalla UX."),
-    ("La progettazione UX fa aumentare i costi?", "È una parte del progetto, non un extra. Cambiare un prototipo costa molto meno che riscrivere un programma già sviluppato, e un gestionale che si usa bene si ripaga con il tempo risparmiato."),
-    ("Serve anche per un gestionale interno?", "Soprattutto lì. Un gestionale si usa ogni giorno, per ore: anche un piccolo attrito, ripetuto per mesi, diventa un costo grande."),
+    ("La progettazione UX fa aumentare i costi?", "È una parte del progetto, non un extra. Cambiare un prototipo costa molto meno che riscrivere un programma già sviluppato, e un software che si usa bene si ripaga con il tempo risparmiato."),
+    ("Serve anche per un software interno?", "Soprattutto lì. Un programma di lavoro si usa ogni giorno, per ore: anche un piccolo attrito, ripetuto per mesi, diventa un costo grande."),
 ]
 
 def ux_compare():
@@ -360,11 +360,11 @@ def ux_compare():
 def numbered(items):
     return '<div class="list">' + "".join(f'<div class="item"><span class="n">{i:02d}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, (t, d) in enumerate(items, 1)) + "</div>"
 
-UX = f"""{phero('UX design: il gestionale <span>che si capisce da solo</span>', "Un software può avere tutte le funzioni del mondo. Se è difficile da usare, nessuno le userà. Per questo progettiamo l'esperienza prima del codice.", 'wave')}
+UX = f"""{phero('UX design: il software <span>che si capisce da solo</span>', "Un software può avere tutte le funzioni del mondo. Se è difficile da usare, nessuno le userà. Per questo progettiamo l'esperienza prima del codice.", 'wave')}
 {caption('UX design', 'Prototipi', 'Test con chi lo usa', 'Merkorn')}
   <section class="sec">
-    {sh('01 / Perché conta', 'Un gestionale vale quanto è facile da usare.')}
-    <div class="who"><span></span><div><p class="big">La UX non è una questione estetica. <span>Decide quanto tempo perdono le persone, quanti errori fanno e se il gestionale verrà usato davvero.</span></p></div></div>
+    {sh('01 / Perché conta', 'Un software vale quanto è facile da usare.')}
+    <div class="who"><span></span><div><p class="big">La UX non è una questione estetica. <span>Decide quanto tempo perdono le persone, quanti errori fanno e se il software verrà usato davvero.</span></p></div></div>
     {ux_compare()}
   </section>
   <section class="sec">
@@ -381,7 +381,7 @@ UX = f"""{phero('UX design: il gestionale <span>che si capisce da solo</span>', 
     <div class="cols" style="--c:4">{''.join(f'<div><span class="caps">Passo 0{i}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(UX_STEPS, 1))}</div>
   </section>
   <section class="sec">
-    {sh('05 / Nei nostri progetti', 'La UX, vista dentro due gestionali veri.')}
+    {sh('05 / Nei nostri progetti', 'La UX, vista dentro due progetti veri.')}
     <div class="list">
       <div class="item"><span class="n">01</span><div><h3>Kuelle Sports Center</h3><p>Chi sta in reception doveva chiudere le partite incomplete cercando i giocatori uno a uno. Oggi il gestionale propone chi invitare e il messaggio WhatsApp parte con un tocco. <a class="u" href="case-study-kuelle.html">Leggi il case study</a></p></div></div>
       <div class="item"><span class="n">02</span><div><h3>Autoscuola Centrale Mongelli</h3><p>Comporre i gruppi d'esame voleva dire incrociare calendari e liste. Oggi gli allievi pronti sono già raggruppati da quattro, per patente. <a class="u" href="case-study-mongelli.html">Leggi il case study</a></p></div></div>
@@ -400,12 +400,12 @@ HOME_FOUR = "".join(f'<div>{grid(p, 3, 3, cls="ico", extra=" data-speed=.8")}<h3
 HOME = f"""  <section class="hero">
     <div>
       <h1>Dati chiari.<br>Decisioni <span>migliori.</span></h1>
-      <p>Merkorn è una software house in Puglia. Invece di chiederti di adattarti a un programma, guardiamo come lavori e costruiamo il gestionale attorno a te.</p>
+      <p>Merkorn è una software house in Puglia. Invece di chiederti di adattarti a un programma, guardiamo come lavori e costruiamo il software attorno a te.</p>
       <div class="acts"><a class="btn" href="contattaci.html">Prenota un appuntamento</a><a class="u" href="metodo.html">Come lavoriamo</a></div>
     </div>
     <div class="panel" id="heroGoo" aria-hidden="true"></div>
   </section>
-{caption('Merkorn', 'Mottola', 'Puglia', 'Gestionali su misura')}
+{caption('Merkorn', 'Mottola', 'Puglia', 'Software su misura')}
   <section class="sec">
     {sh('01 / Servizi', 'Ogni servizio risolve un problema preciso.')}
     <div class="four">{HOME_FOUR}</div>
@@ -416,7 +416,7 @@ HOME = f"""  <section class="hero">
     {specs()}
   </section>
   <section class="sec">
-    {sh('03 / UX design', 'Un gestionale vale quanto è facile da usare.')}
+    {sh('03 / UX design', 'Un software vale quanto è facile da usare.')}
     <div class="who"><span></span><div><p class="big">Un software scomodo non lo usa nessuno. <span>Per questo disegniamo ogni schermata con chi la userà ogni giorno, e la proviamo prima di scrivere il codice.</span></p></div></div>
     {ux_compare()}
     <div style="margin-top:30px"><a class="u" href="ux-design.html">Perché la UX conta</a></div>
@@ -428,11 +428,11 @@ HOME = f"""  <section class="hero">
   </section>
   <section class="sec">
     {sh('05 / Chi siamo', 'Da Mottola, per le PMI.')}
-    <div class="who"><span></span><div><p class="big">Prima veniamo a vedere come lavori. <span>Poi costruiamo il gestionale attorno a te, con lo stesso team dal primo incontro all'assistenza.</span></p>
+    <div class="who"><span></span><div><p class="big">Prima veniamo a vedere come lavori. <span>Poi costruiamo il software attorno a te, con lo stesso team dal primo incontro all'assistenza.</span></p>
       <div style="margin-top:30px"><a class="u" href="chi-siamo.html">Conosci il team</a></div></div></div>
   </section>
   <section class="sec">
-    {sh('06 / Domande', 'Software gestionale su misura, le domande più comuni.')}
+    {sh('06 / Domande', 'Software su misura, le domande più comuni.')}
     {faq(FAQ_HOME)}
   </section>
 {end('Parliamo')}"""
@@ -459,7 +459,7 @@ def orbit():
     return f"""<div class="orbit">
       <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
       {grid('logo', 5, 3, cls='hub')}
-      <ul aria-label="Programmi che colleghiamo al gestionale">{''.join(pills)}</ul>
+      <ul aria-label="Programmi che colleghiamo al software">{''.join(pills)}</ul>
     </div>"""
 
 
@@ -467,8 +467,8 @@ ORBIT = orbit()
 
 SERV_PATTERNS = ["rings", "checker", "diag", "drops"]
 SERV_PROBLEMS = [
-    ("Il programma non segue il tuo lavoro", "Un gestionale pronto impone i suoi passaggi. Le differenze le coprono le persone, a mano, ogni giorno."),
-    ("Excel accanto al gestionale", "Quello che il programma non sa fare finisce in un file Excel. Dopo un anno i numeri veri stanno lì, non nel gestionale."),
+    ("Il programma non segue il tuo lavoro", "Un software pronto impone i suoi passaggi. Le differenze le coprono le persone, a mano, ogni giorno."),
+    ("Excel accanto al programma", "Quello che il programma non sa fare finisce in un file Excel. Dopo un anno i numeri veri stanno lì, non nel software."),
     ("Programmi che non si parlano", "Ordini, fatture e magazzino su sistemi diversi: lo stesso dato si ricopia più volte, e ogni copia può sbagliare."),
     ("Nessuno lo usa volentieri", "Schermate confuse e troppi passaggi: appena possono, le persone tornano al vecchio metodo. <a class=\"u\" href=\"ux-design.html\">Perché la UX conta</a>"),
     ("Dopo il rilascio, nessuno", "Il fornitore consegna e sparisce. Errori aperti, richieste senza risposta, un software che invecchia."),
@@ -476,10 +476,10 @@ SERV_PROBLEMS = [
 SERV_ROWS = "".join(
     f'<div class="row"><span class="n">0{i}</span><h3>{t}</h3><div><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in tags)}</ul></div>{grid(p, 3, 3)}</div>'
     for i, ((t, d, tags), p) in enumerate(zip(SERVICES, SERV_PATTERNS), 1))
-SERVIZI = f"""{phero('Software gestionale su misura: <span>prima guardiamo come lavori</span>', "Quattro servizi, ognuno nato da un problema preciso. Puoi sceglierne uno o metterli insieme, con lo stesso team dall'inizio alla fine.", 'checker')}
+SERVIZI = f"""{phero('Software su misura: <span>prima guardiamo come lavori</span>', "Quattro servizi, ognuno nato da un problema preciso. Puoi sceglierne uno o metterli insieme, con lo stesso team dall'inizio alla fine.", 'checker')}
 {caption('Servizi', 'Quattro servizi', 'Tre specializzazioni', 'Un solo team')}
   <section class="sec">
-    {sh('01 / I problemi', 'Dove si bloccano i gestionali.')}
+    {sh('01 / I problemi', 'Dove si blocca il software pronto.')}
     {numbered(SERV_PROBLEMS)}
   </section>
   <section class="sec">
@@ -493,7 +493,7 @@ SERVIZI = f"""{phero('Software gestionale su misura: <span>prima guardiamo come 
   <section class="sec">
     {sh('04 / Integrazioni', 'Ci colleghiamo ai programmi che usi già.')}
     {ORBIT}
-    <p style="color:var(--muted);max-width:56ch;margin-top:24px">Contabilità, fatturazione elettronica, messaggi, documenti e vendite online parlano con il gestionale. Ogni dato si scrive una volta sola.</p>
+    <p style="color:var(--muted);max-width:56ch;margin-top:24px">Contabilità, fatturazione elettronica, messaggi, documenti e vendite online parlano con il software. Ogni dato si scrive una volta sola.</p>
   </section>
   <section class="sec">
     {sh('05 / Domande', 'Domande sui nostri servizi.')}
@@ -503,7 +503,7 @@ SERVIZI = f"""{phero('Software gestionale su misura: <span>prima guardiamo come 
 
 # ---------------------------------------------------------------- metodo
 
-METODO = f"""{phero('Come sviluppiamo un gestionale <span>personalizzato</span>', 'Niente salti nel buio. Quattro fasi, e alla fine di ognuna hai in mano qualcosa di concreto da verificare.', 'drops')}
+METODO = f"""{phero('Come sviluppiamo un software <span>su misura</span>', 'Niente salti nel buio. Quattro fasi, e alla fine di ognuna hai in mano qualcosa di concreto da verificare.', 'drops')}
 {caption('Metodo', 'Quattro fasi', 'Un risultato per fase')}
   <section class="sec">
     {sh('01 / Le fasi', "Dall'analisi alle schermate.")}
@@ -541,11 +541,11 @@ PARTNER_ROWS = "".join(
     f'<a class="u" href="{url}" target="_blank" rel="noopener">Visita il sito di {name}</a></div>{grid("rings", 3, 3)}</article>'
     for name, field, desc, tags, url in PARTNERS)
 
-CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Siamo a Mottola, in provincia di Taranto. Un buon gestionale si costruisce guardando il lavoro vero, non una lista di requisiti. Per questo, prima di proporre qualcosa, veniamo a vedere.', 'logo', 5, 3)}
+CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Siamo a Mottola, in provincia di Taranto. Un buon software si costruisce guardando il lavoro vero, non una lista di requisiti. Per questo, prima di proporre qualcosa, veniamo a vedere.', 'logo', 5, 3)}
 {caption('Chi siamo', 'Mottola', 'Taranto', 'Puglia')}
   <section class="sec">
     {sh('01 / Missione', 'Il digitale, comprensibile e utile.')}
-    <div class="who"><span></span><p class="big">Troppi software vengono comprati e poi abbandonati. <span>Noi vogliamo il contrario: gestionali che le persone delle PMI pugliesi usano volentieri, perché sono stati disegnati con loro e provati sul posto.</span></p></div>
+    <div class="who"><span></span><p class="big">Troppi software vengono comprati e poi abbandonati. <span>Noi vogliamo il contrario: software che le persone delle PMI pugliesi usano volentieri, perché sono stati disegnati con loro e provati sul posto.</span></p></div>
   </section>
   <section class="sec">
     {sh('02 / Il team', 'Le persone che seguono il tuo progetto.')}
@@ -627,22 +627,22 @@ E404_JS = "<script>Goo(document.getElementById('lostGoo'), { cols: 6, rows: 6, p
 
 # path, <title>, meta description, body, scripts, structured data
 PAGES = [
-    ("index.html", "Software gestionale su misura per PMI | Merkorn",
-     "Merkorn è una software house in Puglia che sviluppa software gestionali su misura per PMI: ordini, magazzino, produzione e fatturazione in un unico sistema.",
+    ("index.html", "Software su misura per PMI e start up | Merkorn",
+     "Merkorn è una software house in Puglia che progetta e sviluppa software su misura: gestionali, portali, piattaforme web e MVP, partendo da come lavori.",
      HOME, HOME_JS, [faq_ld(FAQ_HOME)]),
-    ("ux-design.html", "UX design per software gestionali | Merkorn",
-     "Perché la UX conta in un software gestionale: meno errori, formazione più breve, più tempo per il lavoro vero. Come la progettiamo con chi userà il gestionale.",
+    ("ux-design.html", "UX/UI design per software su misura | Merkorn",
+     "Perché la UX conta in un software: meno errori, formazione più breve, più tempo per il lavoro vero. Come la progettiamo con chi lo userà.",
      UX, "", [faq_ld(FAQ_UX)]),
-    ("metodo.html", "Come sviluppiamo un gestionale personalizzato | Merkorn",
-     "Il metodo Merkorn per sviluppare un gestionale personalizzato: analisi dei processi, moduli collaudati, componenti su misura e interfacce semplici da usare.",
+    ("metodo.html", "Come sviluppiamo un software su misura | Merkorn",
+     "Il metodo Merkorn per sviluppare software su misura: analisi dei processi, moduli collaudati, componenti su misura e interfacce semplici da usare.",
      METODO, METHOD_JS, [faq_ld(FAQ_METODO)]),
     ("servizi.html", "Software su misura, UX/UI design e MVP | Merkorn",
-     "Analisi dei processi, software gestionale su misura, UX/UI design e MVP. Specializzazioni in industria, digitalizzazione d'impresa e start up.",
+     "Analisi dei processi, software su misura, UX/UI design e MVP. Specializzazioni in industria, digitalizzazione d'impresa e start up.",
      SERVIZI, "", SERVICES_LD + [faq_ld(FAQ_SERVIZI)]),
     ("chi-siamo.html", "Software house a Taranto e in Puglia per PMI | Merkorn",
-     "Merkorn è una software house di Mottola (Taranto): sales manager, project manager, product designer e developer che sviluppano gestionali su misura per PMI.",
+     "Merkorn è una software house di Mottola (Taranto): sales manager, project manager, product designer e developer che sviluppano software su misura per PMI.",
      CHI, "", []),
-    ("case-study.html", "Case study: gestionali su misura realizzati | Merkorn",
+    ("case-study.html", "Case study: software su misura realizzati | Merkorn",
      "I progetti di Merkorn: il gestionale di Kuelle Sports Center e quello dell'Autoscuola Centrale Mongelli, dai problemi di partenza alle schermate.",
      CASE_HUB, "", []),
     ("case-study-kuelle.html", "Case study: gestionale per centro sportivo | Merkorn",
@@ -651,8 +651,8 @@ PAGES = [
     ("case-study-mongelli.html", "Case study: gestionale per autoscuola | Merkorn",
      "Come Merkorn ha costruito il gestionale dell'Autoscuola Centrale Mongelli a Mottola: calendario delle guide, gruppi d'esame da quattro e andamento degli allievi.",
      CASE_PAGES[1], "", []),
-    ("contattaci.html", "Preventivo gestionale su misura | Merkorn",
-     "Contatta Merkorn per un appuntamento o un preventivo per un software gestionale su misura. Primo incontro in azienda o online, senza impegno.",
+    ("contattaci.html", "Preventivo software su misura | Merkorn",
+     "Contatta Merkorn per un appuntamento o un preventivo per un software su misura. Primo incontro in azienda o online, senza impegno.",
      CONTATTI, "", []),
     ("404.html", "Pagina non trovata | Merkorn",
      "La pagina cercata si è spostata. Torna alla home di Merkorn.",

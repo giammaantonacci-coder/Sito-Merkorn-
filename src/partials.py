@@ -73,15 +73,15 @@ ORG = {
     # Google Business Profile: tells Google the site and the Maps listing are the same business
     "hasMap": "https://maps.app.goo.gl/npZnGgNFNNix1mri9",
     "sameAs": ["https://maps.app.goo.gl/npZnGgNFNNix1mri9"],
-    "slogan": "Software gestionale su misura per le PMI",
-    "description": "Software house di Mottola (Taranto), in Puglia, che progetta e sviluppa software gestionali su misura per piccole e medie imprese: ordini, magazzino, produzione, commesse e integrazione con la fatturazione elettronica.",
+    "slogan": "Software su misura per le PMI",
+    "description": "Software house di Mottola (Taranto), in Puglia, che progetta e sviluppa software su misura per piccole e medie imprese e start up: gestionali, portali, piattaforme web e MVP, integrati con i programmi già in uso.",
     "address": {"@type": "PostalAddress", "streetAddress": "Via Carlo Alberto della Chiesa 12", "postalCode": "74017",
                 "addressLocality": "Mottola", "addressRegion": "TA", "addressCountry": "IT"},
     "areaServed": [{"@type": "City", "name": "Taranto"}, {"@type": "City", "name": "Bari"}, {"@type": "City", "name": "Brindisi"},
                    {"@type": "City", "name": "Lecce"}, {"@type": "City", "name": "Matera"},
                    {"@type": "AdministrativeArea", "name": "Puglia"}, {"@type": "Country", "name": "Italia"}],
-    "knowsAbout": ["software gestionale su misura", "gestionale personalizzato", "ERP personalizzato", "gestionale magazzino",
-                   "gestionale produzione", "gestionale commesse", "UX/UI design", "MVP", "analisi dei processi aziendali"],
+    "knowsAbout": ["software su misura", "sviluppo software", "gestionale personalizzato", "ERP personalizzato", "software MES",
+                   "portali web", "piattaforme SaaS", "UX/UI design", "MVP", "analisi dei processi aziendali"],
 }
 
 

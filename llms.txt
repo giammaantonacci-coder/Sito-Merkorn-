@@ -1,13 +1,17 @@
 # Merkorn
 
-> Merkorn (MERKORN S.R.L.S.) è una software house di Mottola, in provincia di Taranto (Puglia), che progetta e sviluppa software gestionali su misura per piccole e medie imprese italiane. Parte dall'analisi dei processi aziendali e dalla progettazione dell'esperienza d'uso (UX design first), poi sviluppa il software.
+> Merkorn (MERKORN S.R.L.S.) è una software house di Mottola, in provincia di Taranto (Puglia), che progetta e sviluppa software su misura per piccole e medie imprese e start up: gestionali, portali, piattaforme web e MVP. Parte dall'analisi dei processi aziendali e dalla progettazione dell'esperienza d'uso (UX design first), poi sviluppa il software.
 
 ## Cosa fa
-- Gestionale su misura (ERP personalizzato) per ordini, magazzino, produzione e commesse
-- Analisi dei processi aziendali, con una mappa del processo e le priorità di intervento
-- App per magazzino, consegne e interventi sul territorio, anche con connessione lenta
-- Integrazione con contabilità e fatturazione elettronica
-- Assistenza ed evoluzione del software, dallo stesso team che lo ha sviluppato
+- Analisi dei processi aziendali, con la mappa del processo e le priorità di intervento
+- Software su misura: gestionali, portali e piattaforme web collegati ai programmi già in uso
+- UX/UI design: schermate progettate e provate con gli utenti prima dello sviluppo
+- MVP: la parte essenziale di un'idea, pronta in poche settimane per i primi utenti
+
+## Specializzazioni
+- Industria: software MES, tracciabilità industriale, software performance, portale IoT, OEE
+- Digitalizzazione d'impresa: software magazzino, business suite, ticketing, automazione processi
+- Start up: MVP, mockup, app mobile, GTM software, SaaS
 
 ## Metodo in quattro fasi
 1. Analisi del processo: si studia come lavora l'azienda
