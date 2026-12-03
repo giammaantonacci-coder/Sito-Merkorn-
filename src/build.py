@@ -402,76 +402,26 @@ UX = f"""{phero('UX design: il software <span>che si capisce da solo</span>', "U
 {end('Progettiamolo insieme')}"""
 
 
-RING_PATTERNS = ["wave", "rings", "diag", "breathe"]
-
-def ring(with_results=False):
-    steps = "".join(f'<div class="ring-step{" on" if i == 0 else ""}" data-i="{i}"><b>Fase 0{i + 1}</b><h3>{t}</h3><p>{d}</p>'
-                    + (f'<p class="res"><span>Risultato</span> · {res}</p>' if with_results else "") + '</div>'
-                    for i, (t, d, _, res) in enumerate(PHASES))
-    return f"""<div class="ring" id="ring">
-      <div class="ring-stick">
-        <div class="g" id="ringGoo" aria-hidden="true"></div>
-        <div class="ring-text"><div class="ring-count caps" aria-hidden="true"><span id="ringN">01</span> / 04</div><div class="ring-steps">{steps}</div></div>
-      </div>
+def mlist(with_results=False):
+    """The method as a list with giant numbers: the phase being read lights up, the grid beside it changes drawing."""
+    rows = "".join(f"""<div class="mrow{' on' if i == 0 else ''}" data-pat="{pat}">
+        <div class="mrow-n">0{i + 1}</div>
+        <div class="mrow-t"><h3>{t}</h3><p>{d}</p>{f'<p class="res"><span>Risultato</span> · {res}</p>' if with_results else ''}</div>
+      </div>""" for i, (t, d, pat, res) in enumerate(PHASES))
+    return f"""<div class="mlist">
+      <div class="mrows">{rows}</div>
+      <div class="mside"><div class="g" id="mGoo" aria-hidden="true"></div></div>
     </div>"""
 
-# the violet block walks clockwise around the edge: top centre, right, bottom, left
-RING_JS = """<script>
+MLIST_JS = """<script>
 (() => {
-  const box = document.getElementById('ringGoo'), wrap = document.getElementById('ring');
-  if (!box || !window.Goo) return;
-  const mobile = () => innerWidth <= 860;
-  const border = cols => mobile() ? 1 : Math.max(2, Math.round(cols * .22));
-  let path = [], pos = 0, target = 0, dir = 1, raf = 0, phase = -1, g = null;
-  const ring = { stops: [0, 0, 0, 0] };
-  const build = ({ cols, rows }) => {
-    path = [];
-    for (let c = 0; c < cols; c++) path.push([c, 0]);
-    for (let r = 1; r < rows; r++) path.push([cols - 1, r]);
-    for (let c = cols - 2; c >= 0; c--) path.push([c, rows - 1]);
-    for (let r = rows - 2; r > 0; r--) path.push([0, r]);
-    const mc = Math.floor((cols - 1) / 2), mr = Math.floor((rows - 1) / 2);
-    ring.stops = [[mc, 0], [cols - 1, mr], [mc, rows - 1], [0, mr]].map(([c, r]) => path.findIndex(p => p[0] === c && p[1] === r));
-  };
-  // pos is a fractional index along the edge: the violet block slides between cells
-  const show = () => {
-    if (!g || !path.length) return;
-    const n = path.length, i = Math.floor(pos), f = pos - i, a = path[((i % n) + n) % n], b = path[(((i + 1) % n) + n) % n];
-    g.setAccentXY(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
-  };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lastT = 0;
-  const tick = now => {
-    const n = path.length, dt = lastT ? Math.min(now - lastT, 50) / 1000 : 0; lastT = now;
-    let left = ((target - pos) * dir % n + n) % n;          // distance still to travel, in the chosen direction
-    const speed = Math.max(6, left * 4);                      // cells per second: quick start, gentle arrival
-    const step = Math.min(left, speed * dt);
-    pos = (((pos + dir * step) % n) + n) % n; left -= step;
-    show();
-    if (left > .002) raf = requestAnimationFrame(tick); else { pos = target; show(); raf = 0; lastT = 0; }
-  };
-  const go = d => { dir = d; if (reduce) { pos = target; return show(); } if (!raf) raf = requestAnimationFrame(tick); };
-  g = Goo(box, { cols: mobile() ? 5 : 9, rows: mobile() ? 12 : 9, pattern: 'wave', cursor: true, scroll: true, movingAccent: true, oddCols: true, fps: 60,
-    hole: (c, r, gr) => { const b = border(gr.cols); return c >= b && c <= gr.cols - 1 - b && r >= 2 && r <= gr.rows - 3; },
-    onSize: gr => { build(gr); pos = target = ring.stops[Math.max(phase, 0)]; show(); } });
-  build(g.grid); pos = target = ring.stops[0]; show();
-  const steps = [...wrap.querySelectorAll('.ring-step')], n = document.getElementById('ringN');
-  const pats = PATS;
-  const update = () => {
-    const r = wrap.getBoundingClientRect(), span = r.height - innerHeight;
-    const p = span > 0 ? Math.min(Math.max(-r.top / span, 0), .999) : 0;
-    const next = Math.floor(p * steps.length);
-    if (next === phase) return;
-    const dir = next > phase ? 1 : -1;
-    phase = next;
-    steps.forEach((s, i) => s.classList.toggle('on', i === phase));
-    if (n) n.textContent = '0' + (phase + 1);
-    g.setPattern(pats[phase]);
-    target = ring.stops[phase]; go(dir);
-  };
-  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+  const box = document.getElementById('mGoo'); if (!box || !window.Goo) return;
+  const g = Goo(box, { cols: 7, rows: innerWidth <= 860 ? 3 : 7, pattern: 'mosaic', cursor: true, scroll: true, fps: 60 });
+  const rows = [...document.querySelectorAll('.mrow')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { rows.forEach(r => r.classList.toggle('on', r === e.target)); g.setPattern(e.target.dataset.pat); } }), { rootMargin: '-45% 0px -45% 0px' });
+  rows.forEach(r => io.observe(r));
 })();
-</script>""".replace("PATS", str(RING_PATTERNS))
+</script>"""
 
 # ---------------------------------------------------------------- home
 
@@ -504,7 +454,7 @@ HOME = f"""  <section class="hero">
   <div class="strip" data-goo="wave" data-cols="28" data-rows="1" data-cursor="1" aria-hidden="true"></div>
   <section class="sec" style="padding-top:clamp(60px,8vw,100px)">
     {sh('04 / Metodo', 'Quattro fasi, un disegno che cambia.')}
-    {ring()}
+    {mlist()}
   </section>
   <section class="sec">
     {sh('05 / Chi siamo', 'Da Mottola, per le PMI.')}
@@ -516,7 +466,7 @@ HOME = f"""  <section class="hero">
     {faq(FAQ_HOME)}
   </section>
 {end('Parliamo', dark=True)}"""
-HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 6, pattern: 'cycle', cursor: true, accent: [[3, 4]] });</script>\n" + RING_JS
+HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 6, pattern: 'cycle', cursor: true, accent: [[3, 4]] });</script>\n" + MLIST_JS
 
 # ---------------------------------------------------------------- servizi
 
@@ -588,7 +538,7 @@ METODO = f"""{phero('Come sviluppiamo un software <span>su misura</span>', 'Nien
 {caption('Metodo', 'Quattro fasi', 'Un risultato per fase')}
   <section class="sec">
     {sh('01 / Le fasi', "Dall'analisi alle schermate.")}
-    {ring(True)}
+    {mlist(True)}
   </section>
   <div class="strip" data-goo="diag" data-cols="28" data-rows="1" data-cursor="1" aria-hidden="true"></div>
   <section class="sec" style="padding-top:clamp(60px,8vw,100px)">
@@ -717,7 +667,7 @@ PAGES = [
      UX, "", [faq_ld(FAQ_UX)]),
     ("metodo.html", "Come sviluppiamo un software su misura | Merkorn",
      "Il metodo Merkorn per sviluppare software su misura: analisi dei processi, moduli collaudati, componenti su misura e interfacce semplici da usare.",
-     METODO, RING_JS, [faq_ld(FAQ_METODO)]),
+     METODO, MLIST_JS, [faq_ld(FAQ_METODO)]),
     ("servizi.html", "Software su misura, UX/UI design e MVP | Merkorn",
      "Analisi dei processi, software su misura, UX/UI design e MVP. Specializzazioni in industria, digitalizzazione d'impresa e start up.",
      SERVIZI, "", SERVICES_LD + [faq_ld(FAQ_SERVIZI)]),
