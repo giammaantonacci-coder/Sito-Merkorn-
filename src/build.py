@@ -127,7 +127,7 @@ def phero(h1, p, pattern, cols=10, rows=4):
 
 def end(title, dark=False):
     return f"""  <section class="end{' band-dark' if dark else ''}">
-    <div><h2>{title}<span>.</span></h2><p style="margin-top:24px;color:var(--muted);max-width:38ch">Raccontaci come lavori: ti diciamo dove il mosaico si interrompe e cosa serve per completarlo.</p>
+    <div><h2>{title}<span>.</span></h2><p style="margin-top:24px;color:var(--muted);max-width:38ch">Raccontaci come lavorate. Ti diciamo cosa manca, quanto costa e in quanto tempo si fa.</p>
       <div class="end-acts"><a class="btn" href="contattaci.html">Contattaci</a><a class="u" href="mailto:{EMAIL}">{EMAIL}</a></div></div>
     {grid("drops", 9, 4)}
   </section>"""
@@ -382,10 +382,22 @@ UX = f"""{phero('UX design: il software <span>che si capisce da solo</span>', "U
 
 HOME_FOUR = "".join(f'<div>{grid(p, 3, 3, cls="ico", extra=" data-speed=.8")}<h3>{t}</h3><p>{d}</p></div>' for t, d, p in HOME_SERVICES)
 
+HOME_CASE_COPY = {
+    "kuelle": ("Campi, partite e saldi in una schermata. La reception chiude una partita con un messaggio.", ["Gestionale", "UX/UI", "WhatsApp"]),
+    "mongelli": ("Guide, esami e allievi in un posto solo. Chi è pronto per l'esame è già nel suo gruppo da quattro.", ["Gestionale", "UX/UI", "Calendario"]),
+}
+HOME_CASES = "".join(f"""<a class="case-card" href="{c['page']}">
+      <figure class="frame"><img src="assets/case/{c['slug']}-1.webp" alt="Gestionale di {c['name']}" width="1800" loading="lazy"></figure>
+      <div class="cc-meta caps"><span>0{i}</span><span>{c['sector'].split(' · ')[0]} / 2026</span></div>
+      <h3>{c['name']}</h3><p>{HOME_CASE_COPY[c['slug']][0]}</p>
+      <ul>{''.join(f'<li>{t}</li>' for t in HOME_CASE_COPY[c['slug']][1])}</ul>
+      <span class="u">Scopri il progetto</span>
+    </a>""" for i, c in enumerate(CASES, 1))
+
 HOME = f"""  <section class="hero">
     <div>
       <h1>Ogni azienda è un <span>mosaico.</span></h1>
-      <p>Persone, reparti, dati, strumenti: pezzi che da soli valgono poco. Merkorn è una software house in Puglia che costruisce il software su misura capace di metterli insieme, tassello dopo tassello.</p>
+      <p>Siamo una software house di Mottola. Scriviamo software su misura che fa lavorare insieme reparti, persone e dati.</p>
       <div class="acts"><a class="btn" href="contattaci.html">Contattaci</a><a class="u" href="servizi.html">Scopri cosa facciamo</a></div>
     </div>
     <div class="panel" id="heroGoo" aria-hidden="true"></div>
@@ -397,18 +409,22 @@ HOME = f"""  <section class="hero">
     <div style="margin-top:30px"><a class="u" href="servizi.html">Scopri i servizi</a></div>
   </section>
   <section class="sec">
-    {sh('02 / Specializzazioni', 'Mosaici che conosciamo bene.')}
+    {sh('02 / Casi studio', 'Lavori veri, con il nome del cliente.')}
+    <div class="cases">{HOME_CASES}</div>
+  </section>
+  <section class="sec">
+    {sh('03 / Specializzazioni', 'Mosaici che conosciamo bene.')}
     {specs()}
   </section>
   <section class="sec band-dark manifesto">
-    {sh('03 / Manifesto', 'Il valore sta negli incastri.')}
+    {sh('04 / Manifesto', 'Il valore sta negli incastri.')}
     <div class="mani">
       <p class="big">Un tassello da solo non cambia niente. <span>Messo al posto giusto, accanto agli altri, cambia il disegno di tutta l'azienda.</span></p>
       <div class="mani-g"><div class="g" id="maniGoo" aria-hidden="true"></div><p class="caps">Anche il nostro logo è fatto così: cinque tasselli, uno viola.</p></div>
     </div>
   </section>
   <section class="sec">
-    {sh('04 / Domande', 'Software su misura, le domande più comuni.')}
+    {sh('05 / Domande', 'Software su misura, le domande più comuni.')}
     {faq(FAQ_HOME)}
   </section>
 {end('Troviamo il pezzo mancante', dark=True)}"""

@@ -500,3 +500,17 @@ p { margin: 0; }
 .mani-g .caps { margin-top: 18px; color: var(--muted); }
 .end-acts { margin-top: 26px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 @media (max-width: 860px) { .mani { grid-template-columns: 1fr; } }
+
+/* ---- home case studies: two cards, few words ---- */
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin-top: 34px; }
+.case-card { display: flex; flex-direction: column; }
+.case-card .frame { margin: 0; transition: transform .4s; }
+.case-card:hover .frame { transform: translateY(-4px); }
+.cc-meta { display: flex; justify-content: space-between; margin-top: 20px; color: var(--muted); }
+.cc-meta span:first-child { color: var(--accent); }
+.case-card h3 { margin-top: 12px; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.05; font-weight: 500; letter-spacing: -.03em; }
+.case-card p { margin-top: 10px; color: var(--muted); max-width: 46ch; }
+.case-card ul { list-style: none; padding: 0; margin: 16px 0 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+.case-card li { padding: 6px 12px; border-radius: 10px; font-size: 12px; background: var(--bg2); }
+.case-card .u { align-self: flex-start; }
+@media (max-width: 860px) { .cases { grid-template-columns: 1fr; gap: 50px; } }
