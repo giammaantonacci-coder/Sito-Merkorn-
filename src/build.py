@@ -412,7 +412,7 @@ HOME = f"""  <section class="hero">
     {faq(FAQ_HOME)}
   </section>
 {end('Parliamo del tuo progetto', dark=True)}"""
-HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 6, pattern: 'cycle', cursor: true, accent: [[3, 4]] });\nGoo(document.getElementById('maniGoo'), { cols: 5, rows: 3, pattern: 'logo', cursor: true, fit: false });</script>"
+HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 3, pattern: 'wave', cursor: true, fps: 60, oddCols: true, accent: [[2, 1]] });\nGoo(document.getElementById('maniGoo'), { cols: 5, rows: 3, pattern: 'logo', cursor: true, fit: false });</script>"
 
 # ---------------------------------------------------------------- servizi
 

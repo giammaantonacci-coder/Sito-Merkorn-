@@ -542,3 +542,6 @@ p { margin: 0; }
 .row > :nth-child(n) { grid-column: auto !important; }
 .row p { margin-inline: auto; max-width: 56ch; } .row ul { justify-content: center; }
 .row .g { width: 90px !important; height: 90px !important; order: -1; }
+/* home opening: a low band of three rows of moving blocks */
+.hero .panel { aspect-ratio: auto; height: clamp(150px, 19vw, 260px); }
+@media (max-width: 860px) { .hero .panel { height: 130px; } }
