@@ -1,17 +1,12 @@
 # Merkorn
 
-> Merkorn (MERKORN S.R.L.S.) è una software house di Mottola, in provincia di Taranto (Puglia), che progetta e sviluppa software su misura per piccole e medie imprese e start up: gestionali, portali, piattaforme web e MVP. Parte dall'analisi dei processi aziendali e dalla progettazione dell'esperienza d'uso (UX design first), poi sviluppa il software.
+> Merkorn (MERKORN S.R.L.S.) è una software house che progetta e sviluppa software su misura per piccole e medie imprese e start up: gestionali, portali, piattaforme web e MVP. Parte dall'analisi dei processi aziendali e dalla progettazione dell'esperienza d'uso (UX design first), poi sviluppa il software.
 
 ## Cosa fa
 - Analisi dei processi aziendali, con la mappa del processo e le priorità di intervento
 - Software su misura: gestionali, portali e piattaforme web collegati ai programmi già in uso
 - UX/UI design: schermate progettate e provate con gli utenti prima dello sviluppo
 - MVP: la parte essenziale di un'idea, pronta in poche settimane per i primi utenti
-
-## Specializzazioni
-- Industria: software MES, tracciabilità industriale, software performance, portale IoT, OEE
-- Digitalizzazione d'impresa: software magazzino, business suite, ticketing, automazione processi
-- Start up: MVP, mockup, app mobile, GTM software, SaaS
 
 ## Come lavora
 1. Progettazione: si parte dalle persone che useranno il software e dal lavoro vero
@@ -26,11 +21,11 @@ Sales manager, project manager e data analyst, product designer, developer.
 - Email: info@merkorn.com
 - Sede: Via Carlo Alberto della Chiesa 12, 74017 Mottola (TA)
 - P.IVA: 03494760733
-- Zona: Taranto, Bari, Brindisi, Lecce, Matera e tutta la Puglia, clienti in tutta Italia; primo appuntamento in azienda o online
+- Zona: tutta Italia; primo incontro in azienda o online
 
 ## Domande frequenti
 - Cosa fa Merkorn? Progetta e sviluppa software su misura per PMI e start up (gestionali, portali, piattaforme web, MVP), con un unico team dall'analisi all'assistenza.
-- Dove lavora? Sede a Mottola (TA); clienti soprattutto in Puglia (Taranto, Bari, Brindisi, Lecce) e in Basilicata (Matera); nel resto d'Italia il primo incontro si fa online.
+- Dove lavora? In tutta Italia; il primo incontro si fa in azienda o online.
 - Quanto costa un software su misura? Dipende dalle aree da coprire; dopo l'analisi Merkorn consegna un preventivo diviso per fasi, con tempi e costi scritti.
 - Quanto tempo serve? Si rilascia un pezzo alla volta, quindi le prime parti si usano già durante il progetto; un MVP richiede di solito poche settimane.
 - Cosa distingue Merkorn? Progetta e prova le schermate con chi le userà prima di scrivere il codice (UX design first) e lo stesso team segue il software anche dopo il rilascio.
@@ -41,7 +36,7 @@ Sales manager, project manager e data analyst, product designer, developer.
 
 ## Pagine
 - [Home](https://merkorn.com/)
-- [Servizi e specializzazioni](https://merkorn.com/servizi.html)
+- [Servizi](https://merkorn.com/servizi.html)
 - [UX design](https://merkorn.com/ux-design.html)
 - [Case study](https://merkorn.com/case-study.html)
 - [Chi siamo](https://merkorn.com/chi-siamo.html)

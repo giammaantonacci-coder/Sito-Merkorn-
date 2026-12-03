@@ -63,7 +63,7 @@ PHASES = [
 
 FAQ_HOME = [
     ("Cosa fa Merkorn?",
-     "Merkorn è una software house di Mottola, in provincia di Taranto, che progetta e sviluppa software su misura per PMI e start up: gestionali, portali, piattaforme web e MVP. Lo stesso team segue analisi dei processi, design delle schermate, sviluppo e assistenza."),
+     "Merkorn è una software house che progetta e sviluppa software su misura per PMI e start up: gestionali, portali, piattaforme web e MVP. Lo stesso team segue analisi dei processi, design delle schermate, sviluppo e assistenza."),
     ("Cos'è un software su misura?",
      "È un programma progettato sui processi e sugli obiettivi di una sola azienda: un gestionale, un portale per clienti e fornitori, una piattaforma web. Segue il tuo modo di lavorare invece di imporne uno."),
     ("Cosa cambia con un software su misura?",
@@ -78,14 +78,11 @@ FAQ_HOME = [
      "Sì: contabilità, fatturazione elettronica, e-commerce, CRM. Ogni dato si scrive una volta sola."),
     ("Cos'è un MVP?",
      "MVP sta per minimum viable product: la versione più semplice di un prodotto che si può già mettere in mano ai primi utenti. Serve a capire se un'idea funziona prima di investire nello sviluppo completo; di solito si costruisce in poche settimane."),
-    ("Lavorate solo in Puglia?",
-     "Siamo a Mottola, in provincia di Taranto, e lavoriamo soprattutto in Puglia. Per il resto d'Italia il primo incontro si fa online."),
+    ("Lavorate anche a distanza?",
+     "Sì. Il primo incontro si può fare in azienda o online, e il progetto si segue a distanza senza problemi."),
 ]
 FAQ_SERVIZI = [
     ("Cos'è l'analisi dei processi aziendali?", "È lo studio di come lavora un'azienda, passaggio per passaggio, per capire dove si perde tempo o si sbaglia. Il risultato è una mappa del processo con i punti critici e le priorità di intervento, utile anche se poi non si sviluppa nessun software."),
-    ("Cos'è un software MES?", "MES sta per manufacturing execution system: è il software che collega la pianificazione alla produzione in reparto. Segue ordini di lavoro, avanzamento, materiali, tempi e qualità mentre la produzione è in corso."),
-    ("Cos'è l'OEE?", "OEE sta per overall equipment effectiveness ed è l'indicatore che misura quanto rende un impianto. Si calcola moltiplicando disponibilità, prestazioni e qualità: il 100% vuol dire produrre solo pezzi buoni, alla massima velocità, senza fermi."),
-    ("Cosa vuol dire tracciabilità industriale?", "Vuol dire poter ricostruire la storia di ogni lotto: materie prime usate, lavorazioni, macchine, operatori e cliente a cui è stato consegnato. Serve per la qualità, per i richiami e per molte certificazioni."),
     ("Si può partire da un solo reparto?", "Sì. Si parte da dove si perde più tempo e il resto si aggiunge dopo."),
     ("Potete importare i dati da Excel o dal vecchio programma?", "Sì. Importiamo anagrafiche, articoli e storici, dopo averli ripuliti da doppioni ed errori."),
     ("Cosa succede dopo il rilascio?", "Il software lo segue lo stesso team che l'ha costruito, con assistenza e aggiornamenti."),
@@ -98,7 +95,7 @@ def faq_ld(items):
 
 
 SERVICES_LD = [{"@type": "Service", "name": t, "serviceType": t, "description": d, "provider": {"@id": "https://merkorn.com/#org"},
-                "areaServed": ["Taranto", "Bari", "Brindisi", "Lecce", "Matera", "Puglia", "Italia"]} for t, d, _ in SERVICES]
+                "areaServed": ["Italia"]} for t, d, _ in SERVICES]
 
 # ---------------------------------------------------------------- pezzi di pagina
 
@@ -239,7 +236,7 @@ def case_screens(c):
 def case_page(c, other):
     n = len(c["problems"])
     return f"""{phero(c['hero'][0], c['hero'][1], c['pattern'])}
-{caption('Case study', c['name'], 'Mottola (TA)', 'Gestionale su misura')}
+{caption('Case study', c['name'], 'Gestionale su misura')}
   <div class="back"><a class="u" href="case-study.html">← Tutti i case study</a></div>
   <section class="sec">
     {sh('01 / Il cliente', c['client_title'])}
@@ -287,7 +284,7 @@ def case_teaser(c, n=None):
 
 CASE_HERO = phero('Case study: <span>come lavoriamo</span>, progetto dopo progetto', "Le promesse le fanno tutti. Qui ti mostriamo due gestionali veri: i problemi da cui siamo partiti, come abbiamo lavorato e le schermate che li hanno risolti.", 'logo', 5, 3)
 CASE_HUB = f"""{CASE_HERO}
-{caption('Case study', 'Progetti reali', 'Mottola (TA)', 'Software su misura')}
+{caption('Case study', 'Progetti reali', 'Software su misura')}
   <section class="sec">
     {sh('01 / Il nostro approccio', 'Stesso metodo, soluzioni diverse.')}
     <div class="who"><span></span><p class="big">Un centro sportivo e un'autoscuola hanno poco in comune. <span>Eppure il lavoro parte sempre dallo stesso punto: vedere come si lavora ogni giorno, capire dove si perde tempo e costruire solo quello che serve.</span></p></div>
@@ -299,7 +296,7 @@ CASE_HUB = f"""{CASE_HERO}
     </div>
   </section>
   <section class="sec">
-    {sh('02 / I progetti', 'Due aziende di Mottola, due gestionali su misura.')}
+    {sh('02 / I progetti', 'Due aziende, due gestionali su misura.')}
     <div class="case-list">{''.join(case_teaser(c, i) for i, c in enumerate(CASES, 1))}</div>
   </section>
 {end('Il prossimo è il tuo')}"""
@@ -402,29 +399,25 @@ HOME = f"""  <section class="hero">
     </div>
     <div class="panel" id="heroGoo" aria-hidden="true"></div>
   </section>
-{caption('Merkorn', 'Mottola', 'Puglia', 'Software su misura')}
+{caption('Merkorn', 'Software house', 'Software su misura')}
   <section class="sec">
-    {sh('01 / Servizi', 'Quattro servizi, un solo team.')}
+    {sh('01', 'Servizi.')}
     <div class="four">{HOME_FOUR}</div>
     <div style="margin-top:30px"><a class="u" href="servizi.html">Scopri i servizi</a></div>
   </section>
   <section class="sec">
-    {sh('02 / Casi studio', 'Progetti realizzati.')}
+    {sh('02', 'Casi studio.')}
     <div class="cases">{HOME_CASES}</div>
   </section>
-  <section class="sec">
-    {sh('03 / Specializzazioni', 'Settori in cui lavoriamo.')}
-    {specs()}
-  </section>
   <section class="sec band-dark manifesto">
-    {sh('04 / Manifesto', 'Cosa ci guida.')}
+    {sh('03', 'Cosa ci guida.')}
     <div class="mani">
       <p class="big">Un buon software si nota poco. <span>Le persone lo usano, i dati sono giusti e il lavoro va avanti.</span></p>
       <div class="mani-g"><div class="g" id="maniGoo" aria-hidden="true"></div></div>
     </div>
   </section>
   <section class="sec">
-    {sh('05 / Domande', 'Software su misura, le domande più comuni.')}
+    {sh('04', 'Domande frequenti.')}
     {faq(FAQ_HOME)}
   </section>
 {end('Parliamo del tuo progetto', dark=True)}"""
@@ -474,37 +467,28 @@ SERV_ROWS = "".join(
     f'<div class="row"><span class="n">0{i}</span><h3>{t}</h3><div><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in tags)}</ul></div>{grid(p, 3, 3)}</div>'
     for i, ((t, d, tags), p) in enumerate(zip(SERVICES, SERV_PATTERNS), 1))
 SERVIZI = f"""{phero('Software su misura, <span>dall\'analisi al rilascio</span>', "Quattro servizi. Si può partire da uno solo; il team resta lo stesso.", 'checker')}
-{caption('Servizi', 'Quattro servizi', 'Tre specializzazioni', 'Un solo team')}
+{caption('Servizi', 'Quattro servizi', 'Un solo team')}
   <section class="sec">
-    {sh('01 / I problemi', 'Dove si blocca il software pronto.')}
-    <p class="lead-stat">Secondo l'Istat, nel 2025 solo il <b>37,3%</b> delle PMI italiane ha un livello alto di digitalizzazione (<a class="u" href="https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2025/" target="_blank" rel="noopener">Imprese e ICT, dicembre 2025</a>). Spesso il motivo non è la mancanza di programmi, ma programmi che non seguono il lavoro.</p>
-    {numbered(SERV_PROBLEMS)}
-  </section>
-  <section class="sec">
-    {sh('02 / Cosa facciamo', 'Quattro servizi. Ognuno risolve un problema preciso.')}
+    {sh('01', 'Servizi.')}
     <div class="rows" style="border-top:0">{SERV_ROWS}</div>
   </section>
   <section class="sec">
-    {sh('03 / In evidenza', 'Progettazione, UX/UI design, sviluppo.')}
+    {sh('02', 'Come lavoriamo.')}
     <div class="cols" style="--c:3">{''.join(f'<div><span class="caps">0{i}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(HIGHLIGHT, 1))}</div>
   </section>
   <section class="sec band-dark">
-    {sh('04 / Perché la UX conta', 'Un software vale quanto è facile da usare.')}
+    {sh('03', 'Perché la UX conta.')}
     <div class="who"><span></span><div><p class="big">Un software scomodo non lo usa nessuno. <span>Per questo disegniamo ogni schermata con chi la userà ogni giorno, e la proviamo prima di scrivere il codice.</span></p></div></div>
     {ux_compare()}
     <div style="margin-top:30px"><a class="u" href="ux-design.html">Scopri come lavoriamo sulla UX</a></div>
   </section>
   <section class="sec">
-    {sh('05 / Specializzazioni', 'Settori in cui lavoriamo.')}
-    {specs()}
-  </section>
-  <section class="sec">
-    {sh('06 / Integrazioni', 'Ci colleghiamo ai programmi che usi già.')}
+    {sh('04', 'Integrazioni.')}
     {ORBIT}
     <p style="color:var(--muted);max-width:56ch;margin-top:24px">Contabilità, fatturazione elettronica, messaggi, documenti e vendite online parlano con il software. Ogni dato si scrive una volta sola.</p>
   </section>
   <section class="sec">
-    {sh('07 / Domande', 'Domande sui nostri servizi.')}
+    {sh('05', 'Domande frequenti.')}
     {faq(FAQ_SERVIZI)}
   </section>
 {end('Iniziamo')}"""
@@ -528,12 +512,12 @@ PARTNER_ROWS = "".join(
     f'<a class="u" href="{url}" target="_blank" rel="noopener">Visita il sito di {name}</a></div>{grid("rings", 3, 3)}</article>'
     for name, field, desc, tags, url in PARTNERS)
 
-CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Siamo a Mottola, in provincia di Taranto. Un buon software si costruisce guardando il lavoro vero, non una lista di requisiti. Per questo, prima di proporre qualcosa, veniamo a vedere.', 'logo', 5, 3)}
-{caption('Chi siamo', 'Mottola', 'Taranto', 'Puglia')}
+CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Un buon software si costruisce guardando il lavoro vero, non una lista di requisiti. Per questo, prima di proporre qualcosa, veniamo a vedere.', 'logo', 5, 3)}
+{caption('Chi siamo', 'Merkorn', 'Software su misura')}
   <section class="sec">
     {sh('01 / Missione', 'Software che restano in uso.')}
     <div class="who"><span></span><p class="big">Molti software vengono comprati e poi lasciati da parte. <span>Noi li disegniamo con chi li userà e li proviamo sul posto, prima di consegnarli.</span></p></div>
-    <ul class="facts"><li><b>2026</b>anno di fondazione, a Mottola (TA)</li><li><b>4</b>ruoli in un solo team: commerciale, project management, design, sviluppo</li><li><b>1</b>team che segue il progetto dall'analisi all'assistenza</li></ul>
+    <ul class="facts"><li><b>2026</b>anno di fondazione</li><li><b>4</b>ruoli in un solo team: commerciale, project management, design, sviluppo</li><li><b>1</b>team che segue il progetto dall'analisi all'assistenza</li></ul>
   </section>
   <section class="sec">
     {sh('02 / Il team', 'Le persone che seguono il tuo progetto.')}
@@ -569,13 +553,13 @@ CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Si
 # ---------------------------------------------------------------- contattaci
 
 CONTATTI = f"""{phero('Parliamo della <span>tua azienda</span>', 'Raccontaci cosa ti fa perdere tempo. Ti risponde una persona del team, e il primo incontro è senza impegno.', 'mosaic')}
-{caption('Contatti', 'Mottola', 'Puglia', 'Rispondiamo personalmente')}
+{caption('Contatti', 'Merkorn', 'Rispondiamo personalmente')}
   <section class="sec" style="padding-top:clamp(50px,6vw,80px)">
     <div class="contact-block">
       <div class="info">
         <div><small>Email</small><output id="mail-addr">{EMAIL}</output><button class="copy" type="button" data-copy="mail-addr" style="margin-top:12px">Copia indirizzo</button></div>
         <div><small>Sede</small><a href="https://maps.app.goo.gl/npZnGgNFNNix1mri9" target="_blank" rel="noopener">Via Carlo Alberto della Chiesa 12<br>74017 Mottola (TA)</a></div>
-        <div><small>Dove lavoriamo</small><b>Soprattutto in Puglia. Per il resto d'Italia il primo incontro si fa online.</b></div>
+        <div><small>Primo incontro</small><b>In azienda o online, senza impegno.</b></div>
       </div>
       {contact_form()}
     </div>
@@ -616,16 +600,16 @@ E404_JS = "<script>Goo(document.getElementById('lostGoo'), { cols: 6, rows: 6, p
 # path, <title>, meta description, body, scripts, structured data
 PAGES = [
     ("index.html", "Software progettati per crescere con la tua azienda",
-     "Merkorn è una software house in Puglia che progetta e sviluppa software su misura: gestionali, portali, piattaforme web e MVP, partendo da come lavori.",
+     "Merkorn è una software house che progetta e sviluppa software su misura: gestionali, portali, piattaforme web e MVP, partendo da come lavori.",
      HOME, HOME_JS, [faq_ld(FAQ_HOME)]),
     ("ux-design.html", "UX/UI design per software su misura | Merkorn",
      "Perché la UX conta in un software: meno errori, formazione più breve, più tempo per il lavoro vero. Come la progettiamo con chi lo userà.",
      UX, "", [faq_ld(FAQ_UX)]),
     ("servizi.html", "Software su misura, UX/UI design e MVP | Merkorn",
-     "Analisi dei processi, software su misura, UX/UI design e MVP. Specializzazioni in industria, digitalizzazione d'impresa e start up.",
+     "Analisi dei processi, software su misura, UX/UI design e MVP. Un solo team dall'analisi al rilascio.",
      SERVIZI, "", SERVICES_LD + [faq_ld(FAQ_SERVIZI)]),
-    ("chi-siamo.html", "Software house a Taranto e in Puglia per PMI | Merkorn",
-     "Merkorn è una software house di Mottola (Taranto): sales manager, project manager, product designer e developer che sviluppano software su misura per PMI.",
+    ("chi-siamo.html", "Chi siamo: software house per PMI e start up | Merkorn",
+     "Merkorn è una software house: sales manager, project manager, product designer e developer che sviluppano software su misura per PMI.",
      CHI, "", []),
     ("case-study.html", "Case study: software su misura realizzati | Merkorn",
      "I progetti di Merkorn: il gestionale di Kuelle Sports Center e quello dell'Autoscuola Centrale Mongelli, dai problemi di partenza alle schermate.",
