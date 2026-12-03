@@ -37,7 +37,6 @@ Sales manager, project manager e data analyst, product designer, developer.
 ## Pagine
 - [Home](https://merkorn.com/)
 - [Servizi](https://merkorn.com/servizi.html)
-- [UX design](https://merkorn.com/ux-design.html)
 - [Case study](https://merkorn.com/case-study.html)
 - [Chi siamo](https://merkorn.com/chi-siamo.html)
 - [Contatti](https://merkorn.com/contattaci.html)

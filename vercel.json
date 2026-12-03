@@ -54,6 +54,16 @@
       "source": "/metodo.html",
       "destination": "/servizi.html",
       "permanent": true
+    },
+    {
+      "source": "/ux-design",
+      "destination": "/servizi.html",
+      "permanent": true
+    },
+    {
+      "source": "/ux-design.html",
+      "destination": "/servizi.html",
+      "permanent": true
     }
   ]
 }

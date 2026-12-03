@@ -39,10 +39,7 @@ LEGAL = "Merkorn S.r.l.s. · P.IVA 03494760733 · Via Carlo Alberto della Chiesa
 # menu: a few direct entries; "Cosa facciamo" opens the three pages about the work
 NAV = [
     ("index.html", "Home"),
-    ("Cosa facciamo", [
-        ("servizi.html", "Servizi", "Company Core, consulenza, gestionale, automazione"),
-        ("ux-design.html", "UX design", "Perché un software deve essere facile"),
-    ]),
+    ("servizi.html", "Servizi"),
     ("case-study.html", "Case study"),
     ("chi-siamo.html", "Chi siamo"),
 ]

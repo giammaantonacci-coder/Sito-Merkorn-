@@ -562,3 +562,4 @@ p { margin: 0; }
 /* manifesto band: slightly smaller blocks */
 .road { height: clamp(120px, 14vw, 190px); }
 @media (max-width: 860px) { .road { height: 105px; } }
+.lead-p { margin: 34px auto 0; max-width: 56ch; text-align: center; font: 500 clamp(20px, 2.2vw, 28px)/1.35 var(--display); letter-spacing: -.02em; }
