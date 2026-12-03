@@ -1,0 +1,58 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Metodo · carte</title><link rel="stylesheet" href="/assets/sito.css"><style>
+.cards { margin-top: 40px; display: grid; gap: 28vh; padding-bottom: 10vh; }
+.card { position: sticky; top: calc(100px + var(--i) * 18px); min-height: min(78vh, 640px); border: 1px solid var(--line); border-radius: 28px; background: #fff;
+  display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 40px; align-items: end; padding: clamp(28px, 4vw, 56px); transform-origin: 50% 0; box-shadow: 0 -10px 40px rgba(13,12,16,.06); will-change: transform; }
+.card.dark { background: #0D0C10; border-color: #0D0C10; --ink: #F2EFEA; --muted: #A7A2AE; --goo: #F2EFEA; color: var(--ink); }
+.card-n { align-self: start; font: 500 clamp(110px, 16vw, 240px)/.8 var(--display); letter-spacing: -.06em; }
+.card-t b { font: 500 14px/1 var(--display); color: var(--accent); }
+.card-t h3 { margin-top: 16px; font-size: clamp(30px, 3.4vw, 50px); line-height: 1; font-weight: 500; letter-spacing: -.035em; }
+.card-t p { margin-top: 16px; color: var(--muted); max-width: 40ch; }
+.card-t .res { color: var(--ink); font-size: 14px; } .card-t .res span { color: var(--accent); }
+.card .g { align-self: stretch; min-height: 220px; }
+@media (max-width: 860px) {
+  .card { top: calc(84px + var(--i) * 12px); grid-template-columns: 1fr; gap: 18px; min-height: 72vh; align-content: space-between; border-radius: 22px; padding: 26px; }
+  .card-n { font-size: 96px; } .card .g { min-height: 150px; order: 3; } .card-t h3 { font-size: 30px; }
+}
+.proto-tag { position: fixed; left: 50%; bottom: 14px; translate: -50% 0; z-index: 60; background: var(--accent); color: #fff; font: 600 12px/1 var(--body); padding: 9px 14px; border-radius: 10px; letter-spacing: .04em; }
+.proto-tag a { color: #fff; text-decoration: underline; margin-left: 10px; }
+.filler { height: 50vh; display: grid; place-items: center; color: var(--muted); }
+</style></head><body><div class="wrap"><header class="top">
+    <a class="logo" href="/index.html" aria-label="Merkorn, pagina iniziale"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Merkorn</a>
+    <nav class="caps" id="menu" aria-label="Pagine"><a href="/servizi.html">Servizi</a><a href="/ux-design.html">UX design</a><a href="/metodo.html">Metodo</a><a href="/case-study.html">Case study</a><a href="/chi-siamo.html">Chi siamo</a><a href="/contattaci.html">Contatti</a></nav>
+    <a class="btn nav-cta" href="/contattaci.html"><span class="l">Prenota un appuntamento</span><span class="s">Contattaci</span></a>
+    <button class="burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header><main>
+<div class="filler caps">… sezioni precedenti della home …</div>
+<section class="sec" style="padding-top:0">
+  <div class="sh"><span class="caps">04 / Metodo</span><h2>Quattro fasi, un disegno che cambia.</h2></div>
+<div class="cards"><article class="card" style="--i:0">
+  <div class="card-n">01</div>
+  <div class="card-t"><b>Fase 01</b><h3>Capiamo come lavori</h3><p>Seguiamo il lavoro dove succede, dal magazzino all'ufficio, e troviamo dove si perde tempo.</p><p class="res"><span>Risultato</span> · La mappa dei processi e da dove partire</p></div>
+  <div class="g" data-goo="mosaic" data-cols="5" data-rows="5" data-cursor="1" aria-hidden="true"></div>
+</article><article class="card dark" style="--i:1">
+  <div class="card-n">02</div>
+  <div class="card-t"><b>Fase 02</b><h3>Partiamo da basi solide</h3><p>Anagrafiche, utenti e documenti non vanno reinventati. Partiamo da moduli collaudati e investiamo dove la tua azienda è diversa dalle altre.</p><p class="res"><span>Risultato</span> · La base del software, con i tuoi dati dentro</p></div>
+  <div class="g" data-goo="drops" data-cols="5" data-rows="5" data-cursor="1" aria-hidden="true"></div>
+</article><article class="card" style="--i:2">
+  <div class="card-n">03</div>
+  <div class="card-t"><b>Fase 03</b><h3>Costruiamo le parti su misura</h3><p>Le funzioni che fanno la differenza arrivano una alla volta. Le provi mentre il progetto va avanti, non tutte insieme alla fine.</p><p class="res"><span>Risultato</span> · Un pezzo funzionante a ogni rilascio</p></div>
+  <div class="g" data-goo="wave" data-cols="5" data-rows="5" data-cursor="1" aria-hidden="true"></div>
+</article><article class="card dark" style="--i:3">
+  <div class="card-n">04</div>
+  <div class="card-t"><b>Fase 04</b><h3>Rendiamo i dati leggibili</h3><p>Un dato che non si legge non serve. Le schermate mettono davanti agli occhi quello che richiede attenzione.</p><p class="res"><span>Risultato</span> · Decisioni prese su numeri aggiornati</p></div>
+  <div class="g" data-goo="breathe" data-cols="5" data-rows="5" data-cursor="1" data-accent="2,2" aria-hidden="true"></div>
+</article></div>
+</section>
+<div class="filler caps">… sezioni successive …</div>
+</main></div>
+<div class="proto-tag">PROVA · 3 · Carte che si impilano <a href="elenco.html">vedi l'altra</a></div>
+<script src="/assets/goo.js"></script><script src="/assets/sito.js" defer></script><script>
+(() => { // a card shrinks a little as the next one slides over it
+  const cards = [...document.querySelectorAll('.card')];
+  const upd = () => cards.forEach((c, i) => { const n = cards[i + 1]; if (!n) return;
+    const top = parseFloat(getComputedStyle(n).top), d = n.getBoundingClientRect().top - top, h = innerHeight * .8;
+    const p = Math.min(Math.max(1 - d / h, 0), 1); c.style.transform = `scale(${1 - p * .05})`; c.style.filter = `brightness(${1 - p * .12})`; });
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();
+</script></body></html>
