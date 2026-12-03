@@ -31,10 +31,10 @@ SERVICES = [
 ]
 # short versions for the home, each with its own moving pattern
 HOME_SERVICES = [
-    ("Analisi dei processi", "Guardiamo il mosaico intero e troviamo i pezzi che non combaciano.", "rings"),
-    ("Software su misura", "Il pezzo che manca, costruito sulla forma esatta del tuo lavoro.", "mosaic"),
-    ("UX/UI Design", "Ogni schermata al suo posto, provata con chi la userà.", "diag"),
-    ("MVP", "Il primo tassello di un'idea, pronto in poche settimane.", "drops"),
+    ("Analisi dei processi", "Mappiamo come lavora l'azienda e dove perde tempo.", "rings"),
+    ("Software su misura", "Gestionali e piattaforme costruiti sul tuo modo di lavorare.", "mosaic"),
+    ("UX/UI Design", "Schermate disegnate e provate prima di scrivere il codice.", "diag"),
+    ("MVP", "La prima versione della tua idea, in poche settimane.", "drops"),
 ]
 # specialisations: name, text, tags that scroll
 SPECS = [
@@ -383,8 +383,8 @@ UX = f"""{phero('UX design: il software <span>che si capisce da solo</span>', "U
 HOME_FOUR = "".join(f'<div>{grid(p, 3, 3, cls="ico", extra=" data-speed=.8")}<h3>{t}</h3><p>{d}</p></div>' for t, d, p in HOME_SERVICES)
 
 HOME_CASE_COPY = {
-    "kuelle": ("Campi, partite e saldi in una schermata. La reception chiude una partita con un messaggio.", ["Gestionale", "UX/UI", "WhatsApp"]),
-    "mongelli": ("Guide, esami e allievi in un posto solo. Chi è pronto per l'esame è già nel suo gruppo da quattro.", ["Gestionale", "UX/UI", "Calendario"]),
+    "kuelle": ("Gestionale per prenotazioni, partite e saldi dei giocatori.", ["Gestionale", "UX/UI", "WhatsApp"]),
+    "mongelli": ("Gestionale per guide, esami e andamento degli allievi.", ["Gestionale", "UX/UI", "Calendario"]),
 }
 HOME_CASES = "".join(f"""<a class="case-card" href="{c['page']}">
       <figure class="frame"><img src="assets/case/{c['slug']}-1.webp" alt="Gestionale di {c['name']}" width="1800" loading="lazy"></figure>
@@ -396,38 +396,38 @@ HOME_CASES = "".join(f"""<a class="case-card" href="{c['page']}">
 
 HOME = f"""  <section class="hero">
     <div>
-      <h1>Ogni azienda è un <span>mosaico.</span></h1>
-      <p>Siamo una software house di Mottola. Scriviamo software su misura che fa lavorare insieme reparti, persone e dati.</p>
+      <h1>Software progettati per <span>crescere</span> con la tua azienda.</h1>
+      <p>Capiamo come lavori, decidiamo cosa serve e lo costruiamo su misura. Un solo team, dall'analisi all'assistenza.</p>
       <div class="acts"><a class="btn" href="contattaci.html">Contattaci</a><a class="u" href="servizi.html">Scopri cosa facciamo</a></div>
     </div>
     <div class="panel" id="heroGoo" aria-hidden="true"></div>
   </section>
 {caption('Merkorn', 'Mottola', 'Puglia', 'Software su misura')}
   <section class="sec">
-    {sh('01 / Servizi', 'Scegli da quale tassello partire.')}
+    {sh('01 / Servizi', 'Quattro servizi, un solo team.')}
     <div class="four">{HOME_FOUR}</div>
     <div style="margin-top:30px"><a class="u" href="servizi.html">Scopri i servizi</a></div>
   </section>
   <section class="sec">
-    {sh('02 / Casi studio', 'Lavori veri, con il nome del cliente.')}
+    {sh('02 / Casi studio', 'Progetti realizzati.')}
     <div class="cases">{HOME_CASES}</div>
   </section>
   <section class="sec">
-    {sh('03 / Specializzazioni', 'Mosaici che conosciamo bene.')}
+    {sh('03 / Specializzazioni', 'Settori in cui lavoriamo.')}
     {specs()}
   </section>
   <section class="sec band-dark manifesto">
-    {sh('04 / Manifesto', 'Il valore sta negli incastri.')}
+    {sh('04 / Manifesto', 'Cosa ci guida.')}
     <div class="mani">
-      <p class="big">Un tassello da solo non cambia niente. <span>Messo al posto giusto, accanto agli altri, cambia il disegno di tutta l'azienda.</span></p>
-      <div class="mani-g"><div class="g" id="maniGoo" aria-hidden="true"></div><p class="caps">Anche il nostro logo è fatto così: cinque tasselli, uno viola.</p></div>
+      <p class="big">Un buon software si nota poco. <span>Le persone lo usano, i dati sono giusti e il lavoro va avanti.</span></p>
+      <div class="mani-g"><div class="g" id="maniGoo" aria-hidden="true"></div></div>
     </div>
   </section>
   <section class="sec">
     {sh('05 / Domande', 'Software su misura, le domande più comuni.')}
     {faq(FAQ_HOME)}
   </section>
-{end('Troviamo il pezzo mancante', dark=True)}"""
+{end('Parliamo del tuo progetto', dark=True)}"""
 HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 6, pattern: 'cycle', cursor: true, accent: [[3, 4]] });\nGoo(document.getElementById('maniGoo'), { cols: 5, rows: 3, pattern: 'logo', cursor: true, fit: false });</script>"
 
 # ---------------------------------------------------------------- servizi
@@ -461,7 +461,7 @@ SERV_PATTERNS = ["rings", "checker", "diag", "drops"]
 HIGHLIGHT = [
     ("Progettazione", "Partiamo dalle persone che useranno il software, non da una lista di requisiti. Seguiamo il lavoro vero e disegniamo una struttura che lo rispetta, senza imporre abitudini nuove."),
     ("UX/UI design", "Niente bozzetti da approvare e basta: costruiamo prototipi cliccabili e li proviamo con il tuo team. Quello che non funziona si corregge prima di scrivere il codice."),
-    ("Sviluppo", "Rilasciamo un pezzo alla volta e ogni pezzo viene provato da chi lo userà. Quando il software va in uso, chi lavora ogni giorno lo ha già messo alla prova."),
+    ("Sviluppo", "Rilasci brevi, ognuno provato da chi userà il software. Si va in produzione con un sistema già collaudato."),
 ]
 SERV_PROBLEMS = [
     ("Il programma non segue il tuo lavoro", "Un software pronto impone i suoi passaggi. Le differenze le coprono le persone, a mano, ogni giorno."),
@@ -473,10 +473,10 @@ SERV_PROBLEMS = [
 SERV_ROWS = "".join(
     f'<div class="row"><span class="n">0{i}</span><h3>{t}</h3><div><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in tags)}</ul></div>{grid(p, 3, 3)}</div>'
     for i, ((t, d, tags), p) in enumerate(zip(SERVICES, SERV_PATTERNS), 1))
-SERVIZI = f"""{phero('Software su misura: <span>il pezzo che mancava</span>', "Quattro servizi, quattro tasselli. Puoi partire da uno solo o metterli insieme: il team resta lo stesso dall'inizio alla fine.", 'checker')}
+SERVIZI = f"""{phero('Software su misura, <span>dall\'analisi al rilascio</span>', "Quattro servizi. Si può partire da uno solo; il team resta lo stesso.", 'checker')}
 {caption('Servizi', 'Quattro servizi', 'Tre specializzazioni', 'Un solo team')}
   <section class="sec">
-    {sh('01 / I problemi', 'Dove il mosaico si rompe.')}
+    {sh('01 / I problemi', 'Dove si blocca il software pronto.')}
     <p class="lead-stat">Secondo l'Istat, nel 2025 solo il <b>37,3%</b> delle PMI italiane ha un livello alto di digitalizzazione (<a class="u" href="https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2025/" target="_blank" rel="noopener">Imprese e ICT, dicembre 2025</a>). Spesso il motivo non è la mancanza di programmi, ma programmi che non seguono il lavoro.</p>
     {numbered(SERV_PROBLEMS)}
   </section>
@@ -495,11 +495,11 @@ SERVIZI = f"""{phero('Software su misura: <span>il pezzo che mancava</span>', "Q
     <div style="margin-top:30px"><a class="u" href="ux-design.html">Scopri come lavoriamo sulla UX</a></div>
   </section>
   <section class="sec">
-    {sh('05 / Specializzazioni', 'Mosaici che conosciamo bene.')}
+    {sh('05 / Specializzazioni', 'Settori in cui lavoriamo.')}
     {specs()}
   </section>
   <section class="sec">
-    {sh('06 / Integrazioni', 'I pezzi che hai già restano al loro posto.')}
+    {sh('06 / Integrazioni', 'Ci colleghiamo ai programmi che usi già.')}
     {ORBIT}
     <p style="color:var(--muted);max-width:56ch;margin-top:24px">Contabilità, fatturazione elettronica, messaggi, documenti e vendite online parlano con il software. Ogni dato si scrive una volta sola.</p>
   </section>
@@ -531,8 +531,8 @@ PARTNER_ROWS = "".join(
 CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Siamo a Mottola, in provincia di Taranto. Un buon software si costruisce guardando il lavoro vero, non una lista di requisiti. Per questo, prima di proporre qualcosa, veniamo a vedere.', 'logo', 5, 3)}
 {caption('Chi siamo', 'Mottola', 'Taranto', 'Puglia')}
   <section class="sec">
-    {sh('01 / Missione', 'Far combaciare i pezzi.')}
-    <div class="who"><span></span><p class="big">Ogni azienda ha già i suoi pezzi: persone capaci, esperienza, dati. <span>Il nostro lavoro è farli combaciare, con un software disegnato insieme a chi lo userà e provato sul posto.</span></p></div>
+    {sh('01 / Missione', 'Software che restano in uso.')}
+    <div class="who"><span></span><p class="big">Molti software vengono comprati e poi lasciati da parte. <span>Noi li disegniamo con chi li userà e li proviamo sul posto, prima di consegnarli.</span></p></div>
     <ul class="facts"><li><b>2026</b>anno di fondazione, a Mottola (TA)</li><li><b>4</b>ruoli in un solo team: commerciale, project management, design, sviluppo</li><li><b>1</b>team che segue il progetto dall'analisi all'assistenza</li></ul>
   </section>
   <section class="sec">
@@ -561,7 +561,7 @@ CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Si
     </div>
   </section>
   <section class="sec">
-    {sh('05 / Partner', 'Altri tasselli: gli studi con cui lavoriamo.')}
+    {sh('05 / Partner', 'Gli studi con cui lavoriamo.')}
     <div class="partners">{PARTNER_ROWS}</div>
   </section>
 {end('Conosciamoci')}"""

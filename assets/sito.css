@@ -514,3 +514,6 @@ p { margin: 0; }
 .case-card li { padding: 6px 12px; border-radius: 10px; font-size: 12px; background: var(--bg2); }
 .case-card .u { align-self: flex-start; }
 @media (max-width: 860px) { .cases { grid-template-columns: 1fr; gap: 50px; } }
+/* longer home title: smaller size so it sits on three or four lines */
+.hero h1 { font-size: clamp(52px, 6.2vw, 104px); }
+@media (max-width: 860px) { .hero h1 { font-size: clamp(44px, 12.5vw, 72px); } }
