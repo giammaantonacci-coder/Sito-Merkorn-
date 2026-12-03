@@ -436,3 +436,25 @@ p { margin: 0; }
 .band-dark::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: #0D0C10; }
 .band-dark .btn { background: var(--ink); color: #0D0C10; }
 .band-dark + .strip { margin-top: clamp(60px, 8vw, 100px); }
+
+/* ---- home method: text in the centre, blocks all around, the violet block walks the edge ---- */
+.ring { position: relative; height: 400vh; margin-top: 30px; }
+.ring-stick { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; }
+.ring-stick .g { position: absolute; inset: 96px 0 24px; cursor: crosshair; }
+.ring-text { position: relative; z-index: 1; width: min(46%, 560px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 36px; }
+.ring-count { color: var(--muted); }
+.ring-steps { display: grid; width: 100%; }
+.ring-step { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .45s; pointer-events: none; }
+.ring-step.on { opacity: 1; transform: none; pointer-events: auto; }
+.ring-step b { font: 500 14px/1 var(--display); color: var(--accent); }
+.ring-step h3 { margin-top: 16px; font-size: clamp(30px, 3.6vw, 52px); line-height: 1; font-weight: 500; letter-spacing: -.035em; }
+.ring-step p { margin: 16px auto 0; max-width: 40ch; color: var(--muted); }
+@media (max-width: 860px) {
+  .ring { height: 360vh; }
+  .ring-stick .g { inset: 84px 0 16px; }
+  .ring-text { width: 60%; gap: 14px; margin-top: 30px; }
+  .ring-step h3 { font-size: 26px; }
+  .ring-step p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ring-step { transition: none; } }
+.end.band-dark { margin-top: clamp(90px, 11vw, 150px); padding: clamp(80px, 10vw, 130px) 0; }

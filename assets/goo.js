@@ -51,13 +51,14 @@
     const layer = () => { const c = document.createElement('canvas'); c.style.cssText = 'position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none'; c.style.filter = `url(#${id})`; el.appendChild(c); return c; };
     const cv = layer(), x = cv.getContext('2d');
     // the violet block sits on its own layer so its colour stays clean; only grids that can show it get one
-    const needsAccent = o.accent.length > 0 || o.pattern === 'logo' || o.pattern === 'cycle';
+    const needsAccent = o.accent.length > 0 || o.pattern === 'logo' || o.pattern === 'cycle' || o.movingAccent;
     const cv2 = needsAccent ? layer() : null, x2 = cv2 && cv2.getContext('2d');
 
     const g = { cols: o.cols, rows: o.rows, cell: 10, ox: 0, oy: 0 };
     let mc = 0, ac = 0; const mr = Math.floor((o.rows - 3) / 2);
     g.inMark = (c, r) => MARK.some(([a, b]) => a + mc === c && b + mr === r);
-    const isAccent = (c, r, pat) => needsAccent && (o.accent.some(([a, b]) => a + ac === c && b === r) || (pat === 'logo' && c === 2 + mc && r === mr));
+    let moving = null; // [c, r] of an accent block moved from outside (setAccent)
+    const isAccent = (c, r, pat) => needsAccent && ((moving && moving[0] === c && moving[1] === r) || o.accent.some(([a, b]) => a + ac === c && b === r) || (pat === 'logo' && c === 2 + mc && r === mr));
     let cells = [];
     // a box wider than the grid gets extra columns, so the blocks reach both edges
     const setCols = n => {
@@ -74,10 +75,11 @@
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 1.5); w = el.clientWidth; h = el.clientHeight;
       for (const c of [cv, cv2]) if (c) { c.width = Math.max(1, Math.round(w * dpr)); c.height = Math.max(1, Math.round(h * dpr)); }
-      if (o.fit !== false && h > 0) setCols(Math.max(o.cols, Math.round(w / (h / o.rows))));
+      if (o.fit !== false && h > 0) { let n = Math.max(o.cols, Math.round(w / (h / o.rows))); if (o.oddCols && n % 2 === 0) n++; setCols(n); }
       g.cell = Math.min(w / g.cols, h / o.rows); g.ox = (w - g.cell * g.cols) / 2; g.oy = (h - g.cell * o.rows) / 2;
       blur.setAttribute('stdDeviation', (g.cell * o.gap).toFixed(2));
       rect = null;
+      if (o.onSize) o.onSize({ cols: g.cols, rows: o.rows });
       if (ready) draw(clock, true);
     };
     size();
@@ -95,12 +97,15 @@
       if (x2) { x2.setTransform(dpr, 0, 0, dpr, 0, 0); x2.clearRect(0, 0, w, h); x2.fillStyle = accentColor; }
       x.beginPath();
       for (const k of cells) {
+        if (o.hole && o.hole(k.c, k.r, g)) continue; // cells left empty, e.g. behind a text
         let target = fn(k.c, k.r, t, g);
         if (near) target += .5 * Math.exp(-((k.c - px) ** 2 + (k.r - py) ** 2) / 2.2);
+        const acc = isAccent(k.c, k.r, pat);
+        if (acc && moving) target = Math.max(target, 1.12); // the moving violet block always stays visible
         target = target < minS ? minS : target > 1.32 ? 1.32 : target;
         k.s = snap ? target : k.s + (target - k.s) * .22;
         const side = g.cell * o.fill * k.s, cx = g.ox + (k.c + .5) * g.cell, cy = g.oy + (k.r + .5) * g.cell;
-        if (isAccent(k.c, k.r, pat)) { x2.beginPath(); x2.roundRect ? x2.roundRect(cx - side / 2, cy - side / 2, side, side, side * o.radius) : x2.rect(cx - side / 2, cy - side / 2, side, side); x2.fill(); continue; }
+        if (acc) { x2.beginPath(); x2.roundRect ? x2.roundRect(cx - side / 2, cy - side / 2, side, side, side * o.radius) : x2.rect(cx - side / 2, cy - side / 2, side, side); x2.fill(); continue; }
         x.roundRect ? x.roundRect(cx - side / 2, cy - side / 2, side, side, side * o.radius) : x.rect(cx - side / 2, cy - side / 2, side, side);
       }
       x.fill(); // all blocks in one fill call
@@ -127,6 +132,8 @@
 
     return {
       setPattern(p) { pattern = p; if (!live) draw(0, true); },
+      setAccent(c, r) { moving = [c, r]; if (!live && ready) draw(clock, true); },
+      get grid() { return { cols: g.cols, rows: o.rows }; },
       get pattern() { return pattern; },
     };
   };

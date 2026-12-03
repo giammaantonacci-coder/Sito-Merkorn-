@@ -130,8 +130,8 @@ def phero(h1, p, pattern, cols=10, rows=4):
   </section>"""
 
 
-def end(title):
-    return f"""  <section class="end">
+def end(title, dark=False):
+    return f"""  <section class="end{' band-dark' if dark else ''}">
     <div><h2>{title}<span>.</span></h2><p style="margin-top:24px;color:var(--muted);max-width:36ch">Ci vediamo in azienda, guardiamo insieme come lavorate e ti mostriamo cosa può cambiare.</p><div style="margin-top:26px"><a class="btn" href="contattaci.html">Prenota un appuntamento</a></div></div>
     {grid("drops", 9, 4)}
   </section>"""
@@ -401,6 +401,67 @@ UX = f"""{phero('UX design: il software <span>che si capisce da solo</span>', "U
   </section>
 {end('Progettiamolo insieme')}"""
 
+
+RING_PATTERNS = ["wave", "rings", "diag", "breathe"]
+
+def ring():
+    steps = "".join(f'<div class="ring-step{" on" if i == 0 else ""}" data-i="{i}"><b>Fase 0{i + 1}</b><h3>{t}</h3><p>{d}</p></div>'
+                    for i, (t, d, _, _) in enumerate(PHASES))
+    return f"""<div class="ring" id="ring">
+      <div class="ring-stick">
+        <div class="g" id="ringGoo" aria-hidden="true"></div>
+        <div class="ring-text"><div class="ring-count caps" aria-hidden="true"><span id="ringN">01</span> / 04</div><div class="ring-steps">{steps}</div></div>
+      </div>
+    </div>"""
+
+# the violet block walks clockwise around the edge: top centre, right, bottom, left
+RING_JS = """<script>
+(() => {
+  const box = document.getElementById('ringGoo'), wrap = document.getElementById('ring');
+  if (!box || !window.Goo) return;
+  const mobile = () => innerWidth <= 860;
+  const border = cols => mobile() ? 1 : Math.max(2, Math.round(cols * .22));
+  let path = [], pos = 0, target = 0, timer = 0, phase = -1, g = null;
+  const build = ({ cols, rows }) => {
+    path = [];
+    for (let c = 0; c < cols; c++) path.push([c, 0]);
+    for (let r = 1; r < rows; r++) path.push([cols - 1, r]);
+    for (let c = cols - 2; c >= 0; c--) path.push([c, rows - 1]);
+    for (let r = rows - 2; r > 0; r--) path.push([0, r]);
+    const mc = Math.floor((cols - 1) / 2), mr = Math.floor((rows - 1) / 2);
+    const stops = [[mc, 0], [cols - 1, mr], [mc, rows - 1], [0, mr]];
+    ring.stops = stops.map(([c, r]) => path.findIndex(p => p[0] === c && p[1] === r));
+  };
+  const ring = { stops: [0, 0, 0, 0] };
+  const show = () => { if (g && path[pos]) g.setAccent(path[pos][0], path[pos][1]); };
+  const walk = dir => {
+    clearTimeout(timer);
+    if (pos === target) return show();
+    pos = (pos + dir + path.length) % path.length; show();
+    timer = setTimeout(() => walk(dir), 55);
+  };
+  g = Goo(box, { cols: mobile() ? 5 : 9, rows: mobile() ? 12 : 9, pattern: 'wave', cursor: true, scroll: true, movingAccent: true, oddCols: true,
+    hole: (c, r, gr) => { const b = border(gr.cols); return c >= b && c <= gr.cols - 1 - b && r >= 2 && r <= gr.rows - 3; },
+    onSize: gr => { build(gr); pos = target = ring.stops[Math.max(phase, 0)]; show(); } });
+  build(g.grid); pos = target = ring.stops[0]; show();
+  const steps = [...wrap.querySelectorAll('.ring-step')], n = document.getElementById('ringN');
+  const pats = PATS;
+  const update = () => {
+    const r = wrap.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = span > 0 ? Math.min(Math.max(-r.top / span, 0), .999) : 0;
+    const next = Math.floor(p * steps.length);
+    if (next === phase) return;
+    const dir = next > phase ? 1 : -1;
+    phase = next;
+    steps.forEach((s, i) => s.classList.toggle('on', i === phase));
+    if (n) n.textContent = '0' + (phase + 1);
+    g.setPattern(pats[phase]);
+    target = ring.stops[phase]; walk(dir);
+  };
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+})();
+</script>""".replace("PATS", str(RING_PATTERNS))
+
 # ---------------------------------------------------------------- home
 
 HOME_FOUR = "".join(f'<div>{grid(p, 3, 3, cls="ico", extra=" data-speed=.8")}<h3>{t}</h3><p>{d}</p></div>' for t, d, p in HOME_SERVICES)
@@ -432,7 +493,7 @@ HOME = f"""  <section class="hero">
   <div class="strip" data-goo="wave" data-cols="28" data-rows="1" data-cursor="1" aria-hidden="true"></div>
   <section class="sec" style="padding-top:clamp(60px,8vw,100px)">
     {sh('04 / Metodo', 'Quattro fasi, un disegno che cambia.')}
-    {method(False)}
+    {ring()}
   </section>
   <section class="sec">
     {sh('05 / Chi siamo', 'Da Mottola, per le PMI.')}
@@ -443,8 +504,8 @@ HOME = f"""  <section class="hero">
     {sh('06 / Domande', 'Software su misura, le domande più comuni.')}
     {faq(FAQ_HOME)}
   </section>
-{end('Parliamo')}"""
-HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 6, pattern: 'cycle', cursor: true, accent: [[3, 4]] });</script>\n" + METHOD_JS
+{end('Parliamo', dark=True)}"""
+HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 6, pattern: 'cycle', cursor: true, accent: [[3, 4]] });</script>\n" + RING_JS
 
 # ---------------------------------------------------------------- servizi
 
