@@ -1,9 +1,9 @@
 # Merkorn
 
-> Merkorn (MERKORN S.R.L.S.) è una software house che progetta e sviluppa software su misura per le aziende: Company Brain, consulenza, gestionali e automazioni. Parte dall'analisi dei processi aziendali e dalla progettazione dell'esperienza d'uso (UX design first), poi sviluppa il software.
+> Merkorn (MERKORN S.R.L.S.) è una software house che progetta e sviluppa software su misura per le aziende: Company Core, consulenza, gestionali e automazioni. Parte dall'analisi dei processi aziendali e dalla progettazione dell'esperienza d'uso (UX design first), poi sviluppa il software.
 
 ## Cosa fa
-- Company Brain: documenti, procedure e dati dell'azienda in un unico software, interrogabile con una domanda; ogni risposta cita la fonte
+- Company Core: documenti, procedure e dati dell'azienda in un unico software, interrogabile con una domanda; ogni risposta cita la fonte
 - Consulenza: analisi di come lavora l'azienda, cosa digitalizzare e in che ordine
 - Gestionale su misura, con schermate provate dagli utenti e collegato ai programmi già in uso
 - Automazione di report, promemoria e passaggi di dati tra programmi
@@ -24,7 +24,7 @@ Sales manager, project manager e data analyst, product designer, developer.
 - Zona: tutta Italia; primo incontro in azienda o online
 
 ## Domande frequenti
-- Cosa fa Merkorn? Progetta e sviluppa software su misura per PMI e start up (Company Brain, consulenza, gestionali, automazioni), con un unico team dall'analisi all'assistenza.
+- Cosa fa Merkorn? Progetta e sviluppa software su misura per PMI e start up (Company Core, consulenza, gestionali, automazioni), con un unico team dall'analisi all'assistenza.
 - Dove lavora? In tutta Italia; il primo incontro si fa in azienda o online.
 - Quanto costa un software su misura? Dipende dalle aree da coprire; dopo l'analisi Merkorn consegna un preventivo diviso per fasi, con tempi e costi scritti.
 - Quanto tempo serve? Si rilascia un pezzo alla volta, quindi le prime parti si usano già durante il progetto.

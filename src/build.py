@@ -16,7 +16,7 @@ from legal import PRIVACY_DOC, COOKIE_DOC  # noqa: E402
 # ---------------------------------------------------------------- contenuti condivisi
 
 SERVICES = [
-    ("Company Brain",
+    ("Company Core",
      "Raccogliamo documenti, procedure e dati dell'azienda in un unico software. Chi lavora fa una domanda e trova la risposta, con il documento da cui viene.",
      ["Documenti", "Procedure", "Ricerca con l'AI"]),
     ("Consulenza",
@@ -31,7 +31,7 @@ SERVICES = [
 ]
 # short versions for the home, each with its own moving pattern
 HOME_SERVICES = [
-    ("Company Brain", "Il sapere dell'azienda in un posto. Fai una domanda, trovi la risposta.", "rings"),
+    ("Company Core", "Il sapere dell'azienda in un posto. Fai una domanda, trovi la risposta.", "rings"),
     ("Consulenza", "Cosa digitalizzare, cosa no, e in che ordine.", "mosaic"),
     ("Gestionale", "Costruito sui tuoi processi, collegato ai programmi che usi.", "diag"),
     ("Automazione", "Il lavoro ripetitivo lo fa il software.", "drops"),
@@ -63,7 +63,7 @@ PHASES = [
 
 FAQ_HOME = [
     ("Cosa fa Merkorn?",
-     "Merkorn è una software house che progetta e sviluppa software su misura per le aziende: gestionali, automazioni e Company Brain, cioè un assistente che risponde partendo dai documenti aziendali. Lo stesso team segue consulenza, design, sviluppo e assistenza."),
+     "Merkorn è una software house che progetta e sviluppa software su misura per le aziende: gestionali, automazioni e Company Core, cioè un assistente che risponde partendo dai documenti aziendali. Lo stesso team segue consulenza, design, sviluppo e assistenza."),
     ("Quanto costa un software su misura?",
      "Dipende da quante aree deve seguire. Dopo l'analisi ricevi un preventivo diviso per fasi: sai cosa paghi e cosa ricevi, prima di iniziare."),
     ("Quanto tempo serve per sviluppare un software su misura?",
@@ -72,7 +72,7 @@ FAQ_HOME = [
      "Sì: contabilità, fatturazione elettronica, e-commerce, CRM. Ogni dato si scrive una volta sola."),
 ]
 FAQ_SERVIZI = [
-    ("Cos'è un Company Brain?", "È un software che raccoglie documenti, procedure e dati di un'azienda e permette di trovarli facendo una domanda, come in una chat. Ogni risposta indica il documento da cui viene."),
+    ("Cos'è un Company Core?", "È un software che raccoglie documenti, procedure e dati di un'azienda e permette di trovarli facendo una domanda, come in una chat. Ogni risposta indica il documento da cui viene."),
     ("Cosa comprende la consulenza?", "È lo studio di come lavora un'azienda, passaggio per passaggio, per capire dove si perde tempo o si sbaglia. Il risultato è una mappa del processo con i punti critici e le priorità di intervento, utile anche se poi non si sviluppa nessun software."),
     ("Si può partire da un solo reparto?", "Sì. Si parte da dove si perde più tempo e il resto si aggiunge dopo."),
     ("Potete importare i dati da Excel o dal vecchio programma?", "Sì. Importiamo anagrafiche, articoli e storici, dopo averli ripuliti da doppioni ed errori."),
@@ -591,13 +591,13 @@ E404_JS = "<script>Goo(document.getElementById('lostGoo'), { cols: 6, rows: 6, p
 # path, <title>, meta description, body, scripts, structured data
 PAGES = [
     ("index.html", "Software progettati per crescere con la tua azienda",
-     "Merkorn è una software house che progetta e sviluppa software su misura: Company Brain, consulenza, gestionali e automazioni.",
+     "Merkorn è una software house che progetta e sviluppa software su misura: Company Core, consulenza, gestionali e automazioni.",
      HOME, HOME_JS, [faq_ld(FAQ_HOME)]),
     ("ux-design.html", "UX/UI design per software su misura | Merkorn",
      "Perché la UX conta in un software: meno errori, formazione più breve, più tempo per il lavoro vero. Come la progettiamo con chi lo userà.",
      UX, "", [faq_ld(FAQ_UX)]),
-    ("servizi.html", "Company Brain, consulenza, gestionali e automazioni | Merkorn",
-     "I servizi di Merkorn: Company Brain, consulenza, gestionali su misura e automazioni. Un solo team dall'analisi al rilascio.",
+    ("servizi.html", "Company Core, consulenza, gestionali e automazioni | Merkorn",
+     "I servizi di Merkorn: Company Core, consulenza, gestionali su misura e automazioni. Un solo team dall'analisi al rilascio.",
      SERVIZI, "", SERVICES_LD + [faq_ld(FAQ_SERVIZI)]),
     ("chi-siamo.html", "Chi siamo: software house per PMI e start up | Merkorn",
      "Merkorn è una software house: sales manager, project manager, product designer e developer che sviluppano software su misura per PMI.",

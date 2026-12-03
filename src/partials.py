@@ -40,7 +40,7 @@ LEGAL = "Merkorn S.r.l.s. · P.IVA 03494760733 · Via Carlo Alberto della Chiesa
 NAV = [
     ("index.html", "Home"),
     ("Cosa facciamo", [
-        ("servizi.html", "Servizi", "Company Brain, consulenza, gestionale, automazione"),
+        ("servizi.html", "Servizi", "Company Core, consulenza, gestionale, automazione"),
         ("ux-design.html", "UX design", "Perché un software deve essere facile"),
     ]),
     ("case-study.html", "Case study"),
@@ -77,12 +77,12 @@ ORG = {
     "hasMap": "https://maps.app.goo.gl/npZnGgNFNNix1mri9",
     "sameAs": ["https://maps.app.goo.gl/npZnGgNFNNix1mri9"],
     "slogan": "Software su misura per le PMI",
-    "description": "Software house che progetta e sviluppa software su misura per aziende: Company Brain, consulenza, gestionali e automazioni, integrati con i programmi già in uso.",
+    "description": "Software house che progetta e sviluppa software su misura per aziende: Company Core, consulenza, gestionali e automazioni, integrati con i programmi già in uso.",
     "address": {"@type": "PostalAddress", "streetAddress": "Via Carlo Alberto della Chiesa 12", "postalCode": "74017",
                 "addressLocality": "Mottola", "addressRegion": "TA", "addressCountry": "IT"},
     "areaServed": [{"@type": "Country", "name": "Italia"}],
     "knowsAbout": ["software su misura", "sviluppo software", "gestionale personalizzato", "ERP personalizzato", "software MES",
-                   "Company Brain", "automazione dei processi", "consulenza digitale", "UX/UI design", "analisi dei processi aziendali"],
+                   "Company Core", "automazione dei processi", "consulenza digitale", "UX/UI design", "analisi dei processi aziendali"],
 }
 
 
@@ -162,7 +162,7 @@ def nav(current):
 
 
 TOPICS = [
-    "Company Brain",
+    "Company Core",
     "Consulenza",
     "Gestionale",
     "Automazione",
