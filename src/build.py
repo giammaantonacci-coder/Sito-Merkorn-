@@ -16,25 +16,25 @@ from legal import PRIVACY_DOC, COOKIE_DOC  # noqa: E402
 # ---------------------------------------------------------------- contenuti condivisi
 
 SERVICES = [
-    ("Analisi dei processi",
-     "Prima di scrivere codice seguiamo il lavoro in azienda e troviamo dove si ferma. Ti consegniamo la mappa dei processi, con i punti critici e da dove conviene partire.",
-     ["Mappa del processo", "Punti critici", "Priorità di intervento"]),
-    ("Software su misura",
-     "I programmi pronti ti chiedono di cambiare il tuo modo di lavorare, e le differenze le colmano le persone, a mano. Noi costruiamo il software sui tuoi processi: gestionali, portali e piattaforme collegati ai programmi che usi già.",
-     ["Gestionali", "Portali", "Piattaforme web", "Integrazioni"]),
-    ("UX/UI Design",
-     "Un software scomodo viene aggirato con fogli Excel e appunti. Disegniamo le schermate prima del codice e le mettiamo alla prova con il tuo team, quando cambiarle costa ancora poco.",
-     ["Prototipi cliccabili", "Test con il tuo team"]),
-    ("MVP",
-     "Hai un'idea ma non vuoi investire tutto prima di sapere se funziona. Costruiamo la parte essenziale in poche settimane e la mettiamo in mano ai primi utenti: se regge, si continua.",
-     ["Prototipo funzionante", "Primi utenti", "Prossimi passi"]),
+    ("Company Brain",
+     "Raccogliamo documenti, procedure e dati dell'azienda in un unico software. Chi lavora fa una domanda e trova la risposta, con il documento da cui viene.",
+     ["Documenti", "Procedure", "Ricerca con l'AI"]),
+    ("Consulenza",
+     "Partiamo da come lavori oggi. Ti diciamo dove si perde tempo, cosa conviene digitalizzare e in che ordine.",
+     ["Analisi dei processi", "Priorità", "Preventivo per fasi"]),
+    ("Gestionale",
+     "Il gestionale costruito sui tuoi processi, con schermate provate da chi le userà. Si collega ai programmi che usi già.",
+     ["Su misura", "UX/UI", "Integrazioni"]),
+    ("Automazione",
+     "Report, promemoria, dati da passare da un programma all'altro: quello che si ripete ogni giorno lo fa il software.",
+     ["Report", "Promemoria", "Flussi tra programmi"]),
 ]
 # short versions for the home, each with its own moving pattern
 HOME_SERVICES = [
-    ("Analisi dei processi", "Mappiamo come lavora l'azienda e dove perde tempo.", "rings"),
-    ("Software su misura", "Gestionali e piattaforme costruiti sul tuo modo di lavorare.", "mosaic"),
-    ("UX/UI Design", "Schermate disegnate e provate prima di scrivere il codice.", "diag"),
-    ("MVP", "La prima versione della tua idea, in poche settimane.", "drops"),
+    ("Company Brain", "Il sapere dell'azienda in un posto. Fai una domanda, trovi la risposta.", "rings"),
+    ("Consulenza", "Cosa digitalizzare, cosa no, e in che ordine.", "mosaic"),
+    ("Gestionale", "Costruito sui tuoi processi, collegato ai programmi che usi.", "diag"),
+    ("Automazione", "Il lavoro ripetitivo lo fa il software.", "drops"),
 ]
 # specialisations: name, text, tags that scroll
 SPECS = [
@@ -63,7 +63,7 @@ PHASES = [
 
 FAQ_HOME = [
     ("Cosa fa Merkorn?",
-     "Merkorn è una software house che progetta e sviluppa software su misura per PMI e start up: gestionali, portali, piattaforme web e MVP. Lo stesso team segue analisi dei processi, design delle schermate, sviluppo e assistenza."),
+     "Merkorn è una software house che progetta e sviluppa software su misura per le aziende: gestionali, automazioni e Company Brain, cioè un assistente che risponde partendo dai documenti aziendali. Lo stesso team segue consulenza, design, sviluppo e assistenza."),
     ("Quanto costa un software su misura?",
      "Dipende da quante aree deve seguire. Dopo l'analisi ricevi un preventivo diviso per fasi: sai cosa paghi e cosa ricevi, prima di iniziare."),
     ("Quanto tempo serve per sviluppare un software su misura?",
@@ -72,7 +72,8 @@ FAQ_HOME = [
      "Sì: contabilità, fatturazione elettronica, e-commerce, CRM. Ogni dato si scrive una volta sola."),
 ]
 FAQ_SERVIZI = [
-    ("Cos'è l'analisi dei processi aziendali?", "È lo studio di come lavora un'azienda, passaggio per passaggio, per capire dove si perde tempo o si sbaglia. Il risultato è una mappa del processo con i punti critici e le priorità di intervento, utile anche se poi non si sviluppa nessun software."),
+    ("Cos'è un Company Brain?", "È un software che raccoglie documenti, procedure e dati di un'azienda e permette di trovarli facendo una domanda, come in una chat. Ogni risposta indica il documento da cui viene."),
+    ("Cosa comprende la consulenza?", "È lo studio di come lavora un'azienda, passaggio per passaggio, per capire dove si perde tempo o si sbaglia. Il risultato è una mappa del processo con i punti critici e le priorità di intervento, utile anche se poi non si sviluppa nessun software."),
     ("Si può partire da un solo reparto?", "Sì. Si parte da dove si perde più tempo e il resto si aggiunge dopo."),
     ("Potete importare i dati da Excel o dal vecchio programma?", "Sì. Importiamo anagrafiche, articoli e storici, dopo averli ripuliti da doppioni ed errori."),
     ("Cosa succede dopo il rilascio?", "Il software lo segue lo stesso team che l'ha costruito, con assistenza e aggiornamenti."),
@@ -590,13 +591,13 @@ E404_JS = "<script>Goo(document.getElementById('lostGoo'), { cols: 6, rows: 6, p
 # path, <title>, meta description, body, scripts, structured data
 PAGES = [
     ("index.html", "Software progettati per crescere con la tua azienda",
-     "Merkorn è una software house che progetta e sviluppa software su misura: gestionali, portali, piattaforme web e MVP, partendo da come lavori.",
+     "Merkorn è una software house che progetta e sviluppa software su misura: Company Brain, consulenza, gestionali e automazioni.",
      HOME, HOME_JS, [faq_ld(FAQ_HOME)]),
     ("ux-design.html", "UX/UI design per software su misura | Merkorn",
      "Perché la UX conta in un software: meno errori, formazione più breve, più tempo per il lavoro vero. Come la progettiamo con chi lo userà.",
      UX, "", [faq_ld(FAQ_UX)]),
-    ("servizi.html", "Software su misura, UX/UI design e MVP | Merkorn",
-     "Analisi dei processi, software su misura, UX/UI design e MVP. Un solo team dall'analisi al rilascio.",
+    ("servizi.html", "Company Brain, consulenza, gestionali e automazioni | Merkorn",
+     "I servizi di Merkorn: Company Brain, consulenza, gestionali su misura e automazioni. Un solo team dall'analisi al rilascio.",
      SERVIZI, "", SERVICES_LD + [faq_ld(FAQ_SERVIZI)]),
     ("chi-siamo.html", "Chi siamo: software house per PMI e start up | Merkorn",
      "Merkorn è una software house: sales manager, project manager, product designer e developer che sviluppano software su misura per PMI.",
