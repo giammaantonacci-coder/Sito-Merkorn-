@@ -64,22 +64,12 @@ PHASES = [
 FAQ_HOME = [
     ("Cosa fa Merkorn?",
      "Merkorn è una software house che progetta e sviluppa software su misura per PMI e start up: gestionali, portali, piattaforme web e MVP. Lo stesso team segue analisi dei processi, design delle schermate, sviluppo e assistenza."),
-    ("Cos'è un software su misura?",
-     "È un programma progettato sui processi e sugli obiettivi di una sola azienda: un gestionale, un portale per clienti e fornitori, una piattaforma web. Segue il tuo modo di lavorare invece di imporne uno."),
-    ("Cosa cambia con un software su misura?",
-     "Le operazioni ripetitive si fanno in meno passaggi, i dati stanno in un unico posto e le decisioni si prendono su numeri aggiornati."),
-    ("Quando conviene rispetto a un programma pronto?",
-     "Quando accanto al programma torna fuori il foglio Excel, o quando nessun prodotto sul mercato fa quello che ti serve. Se ti basta un programma pronto, te lo diciamo."),
     ("Quanto costa un software su misura?",
      "Dipende da quante aree deve seguire. Dopo l'analisi ricevi un preventivo diviso per fasi: sai cosa paghi e cosa ricevi, prima di iniziare."),
     ("Quanto tempo serve per sviluppare un software su misura?",
      "Rilasciamo un pezzo alla volta, quindi le prime parti le usi già durante il progetto. La durata complessiva la fissiamo dopo l'analisi, nero su bianco."),
     ("Il software si collega ai programmi che usiamo già?",
      "Sì: contabilità, fatturazione elettronica, e-commerce, CRM. Ogni dato si scrive una volta sola."),
-    ("Cos'è un MVP?",
-     "MVP sta per minimum viable product: la versione più semplice di un prodotto che si può già mettere in mano ai primi utenti. Serve a capire se un'idea funziona prima di investire nello sviluppo completo; di solito si costruisce in poche settimane."),
-    ("Lavorate anche a distanza?",
-     "Sì. Il primo incontro si può fare in azienda o online, e il progetto si segue a distanza senza problemi."),
 ]
 FAQ_SERVIZI = [
     ("Cos'è l'analisi dei processi aziendali?", "È lo studio di come lavora un'azienda, passaggio per passaggio, per capire dove si perde tempo o si sbaglia. Il risultato è una mappa del processo con i punti critici e le priorità di intervento, utile anche se poi non si sviluppa nessun software."),
