@@ -36,13 +36,16 @@ if(/(?:^|;\\s*)mk_consent=[^;]*%%22stats%%22%%3Atrue/.test(document.cookie))wind
 <!-- End Google Tag Manager -->""" % GTM_ID
 LEGAL = "Merkorn S.r.l.s. · P.IVA 03494760733 · Via Carlo Alberto della Chiesa 12, 74017 Mottola (TA)"
 
+# menu: a few direct entries; "Cosa facciamo" opens the three pages about the work
 NAV = [
-    ("servizi.html", "Servizi"),
-    ("ux-design.html", "UX design"),
-    ("metodo.html", "Metodo"),
+    ("index.html", "Home"),
+    ("Cosa facciamo", [
+        ("servizi.html", "Servizi", "Analisi, software su misura, UX/UI, MVP"),
+        ("ux-design.html", "UX design", "Perché un software deve essere facile"),
+        ("metodo.html", "Metodo", "Le quattro fasi di ogni progetto"),
+    ]),
     ("case-study.html", "Case study"),
     ("chi-siamo.html", "Chi siamo"),
-    ("contattaci.html", "Contatti"),
 ]
 
 MARK = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'
@@ -143,12 +146,20 @@ def head(title, description, path, extra_ld=()):
 
 
 def nav(current):
-    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{l}</a>' for h, l in NAV)
+    cur = lambda h: ' aria-current="page"' if h == current else ""
+    links = ""
+    for h, l in NAV:
+        if isinstance(l, list):
+            on = " cur" if any(x[0] == current for x in l) else ""
+            items = "".join(f'<a href="{x}"{cur(x)}><b>{t}</b><small>{d}</small></a>' for x, t, d in l)
+            links += f'<div class="dd{on}"><button class="dd-b" type="button" aria-expanded="false">{h}<i aria-hidden="true"></i></button><div class="dd-m">{items}</div></div>'
+        else:
+            links += f'<a href="{h}"{cur(h)}>{l}</a>'
     return f"""<a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="top">
     <a class="logo" href="index.html" aria-label="Merkorn, pagina iniziale">{MARK}Merkorn</a>
-    <nav class="caps" id="menu" aria-label="Pagine">{links}</nav>
-    <a class="btn nav-cta" href="contattaci.html"><span class="l">Prenota un appuntamento</span><span class="s">Contattaci</span></a>
+    <nav id="menu" aria-label="Pagine">{links}</nav>
+    <a class="btn nav-cta" href="contattaci.html"{cur("contattaci.html")}>Contattaci</a>
     <button class="burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </header>"""
 

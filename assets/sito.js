@@ -8,6 +8,14 @@
   const ENDPOINT = '/api/contact';
   const BACKUP = 'https://formsubmit.co/ajax/' + INBOX;
 
+  /* ---------- dropdown in the menu: also opens with a tap or the keyboard ---------- */
+  document.querySelectorAll('.dd-b').forEach(b => b.addEventListener('click', () => {
+    const dd = b.parentElement, open = !dd.classList.contains('open');
+    document.querySelectorAll('.dd.open').forEach(d => { d.classList.remove('open'); d.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(d => { d.classList.remove('open'); d.firstElementChild.setAttribute('aria-expanded', 'false'); }); });
+
   /* ---------- mobile menu ---------- */
   const top = document.querySelector('.top');
   const menuBtn = document.querySelector('.burger');
