@@ -517,3 +517,28 @@ p { margin: 0; }
 /* longer home title: smaller size so it sits on three or four lines */
 .hero h1 { font-size: clamp(52px, 6.2vw, 104px); }
 @media (max-width: 860px) { .hero h1 { font-size: clamp(44px, 12.5vw, 72px); } }
+
+/* ---- centred layout: titles, openings and section texts sit on the centre axis ---- */
+.sh { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px; }
+.sh h2 { max-width: 20ch; margin-inline: auto; }
+.hero, .phero, .end { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.hero h1, .phero h1 { max-width: 16ch; margin-inline: auto; }
+.hero p, .phero p, .end p { margin-inline: auto; }
+.hero .acts, .end-acts { justify-content: center; }
+.hero .panel { width: 100%; max-width: none; aspect-ratio: 3 / 1; justify-self: stretch; margin-top: 10px; }
+.phero .g, .end .g { width: 100%; justify-self: stretch; }
+.four > div { text-align: center; } .four .ico { margin-inline: auto; } .four p { margin-inline: auto; }
+.case-card { text-align: center; align-items: center; } .cc-meta { justify-content: center; gap: 18px; }
+.case-card p { margin-inline: auto; } .case-card ul { justify-content: center; } .case-card .u { align-self: center; }
+.mani { grid-template-columns: 1fr; justify-items: center; text-align: center; } .mani .big { margin-inline: auto; } .mani-g { width: min(520px, 100%); }
+.who { grid-template-columns: 1fr; text-align: center; } .who > span { display: none; } .who .big, .who p { margin-inline: auto; }
+.ux-compare > div { text-align: center; } .ux-compare p { margin-inline: auto; }
+.cols > div { text-align: center; } .cols p { margin-inline: auto; }
+.faq { max-width: 860px; margin-inline: auto; }
+.faq summary { grid-template-columns: 1fr 30px; } .faq summary span:first-child { display: none; } .faq details p { margin-left: 0; }
+@media (max-width: 860px) { .hero .panel { aspect-ratio: auto; height: 240px; } }
+.sec > div[style*="margin-top:30px"], .sec > p { text-align: center; margin-inline: auto; }
+.row { grid-template-columns: 1fr !important; justify-items: center; text-align: center; gap: 12px !important; }
+.row > :nth-child(n) { grid-column: auto !important; }
+.row p { margin-inline: auto; max-width: 56ch; } .row ul { justify-content: center; }
+.row .g { width: 90px !important; height: 90px !important; order: -1; }
