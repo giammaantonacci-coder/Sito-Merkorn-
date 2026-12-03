@@ -31,10 +31,10 @@ SERVICES = [
 ]
 # short versions for the home, each with its own moving pattern
 HOME_SERVICES = [
-    ("Analisi dei processi", "Troviamo dove si ferma il lavoro e cosa conviene sistemare prima.", "rings"),
-    ("Software su misura", "Costruito sui tuoi processi, non preso da un catalogo.", "mosaic"),
-    ("UX/UI Design", "Schermate provate con chi le userà, prima di scrivere il codice.", "diag"),
-    ("MVP", "La parte essenziale della tua idea, pronta in poche settimane.", "drops"),
+    ("Analisi dei processi", "Guardiamo il mosaico intero e troviamo i pezzi che non combaciano.", "rings"),
+    ("Software su misura", "Il pezzo che manca, costruito sulla forma esatta del tuo lavoro.", "mosaic"),
+    ("UX/UI Design", "Ogni schermata al suo posto, provata con chi la userà.", "diag"),
+    ("MVP", "Il primo tassello di un'idea, pronto in poche settimane.", "drops"),
 ]
 # specialisations: name, text, tags that scroll
 SPECS = [
@@ -132,7 +132,8 @@ def phero(h1, p, pattern, cols=10, rows=4):
 
 def end(title, dark=False):
     return f"""  <section class="end{' band-dark' if dark else ''}">
-    <div><h2>{title}<span>.</span></h2><p style="margin-top:24px;color:var(--muted);max-width:36ch">Ci vediamo in azienda, guardiamo insieme come lavorate e ti mostriamo cosa può cambiare.</p><div style="margin-top:26px"><a class="btn" href="contattaci.html">Prenota un appuntamento</a></div></div>
+    <div><h2>{title}<span>.</span></h2><p style="margin-top:24px;color:var(--muted);max-width:38ch">Raccontaci come lavori: ti diciamo dove il mosaico si interrompe e cosa serve per completarlo.</p>
+      <div class="end-acts"><a class="btn" href="contattaci.html">Contattaci</a><a class="u" href="mailto:{EMAIL}">{EMAIL}</a></div></div>
     {grid("drops", 9, 4)}
   </section>"""
 
@@ -429,44 +430,35 @@ HOME_FOUR = "".join(f'<div>{grid(p, 3, 3, cls="ico", extra=" data-speed=.8")}<h3
 
 HOME = f"""  <section class="hero">
     <div>
-      <h1>Dati chiari.<br>Decisioni <span>migliori.</span></h1>
-      <p>Merkorn è una software house in Puglia. Invece di chiederti di adattarti a un programma, guardiamo come lavori e costruiamo il software attorno a te.</p>
-      <div class="acts"><a class="btn" href="contattaci.html">Prenota un appuntamento</a><a class="u" href="metodo.html">Come lavoriamo</a></div>
+      <h1>Ogni azienda è un <span>mosaico.</span></h1>
+      <p>Persone, reparti, dati, strumenti: pezzi che da soli valgono poco. Merkorn è una software house in Puglia che costruisce il software su misura capace di metterli insieme, tassello dopo tassello.</p>
+      <div class="acts"><a class="btn" href="contattaci.html">Contattaci</a><a class="u" href="servizi.html">Scopri cosa facciamo</a></div>
     </div>
     <div class="panel" id="heroGoo" aria-hidden="true"></div>
   </section>
 {caption('Merkorn', 'Mottola', 'Puglia', 'Software su misura')}
   <section class="sec">
-    {sh('01 / Servizi', 'Ogni servizio risolve un problema preciso.')}
+    {sh('01 / Servizi', 'Scegli da quale tassello partire.')}
     <div class="four">{HOME_FOUR}</div>
-    <div style="margin-top:30px"><a class="u" href="servizi.html">Tutti i servizi</a></div>
+    <div style="margin-top:30px"><a class="u" href="servizi.html">Scopri i servizi</a></div>
   </section>
   <section class="sec">
-    {sh('02 / Specializzazioni', 'Dove portiamo più esperienza.')}
+    {sh('02 / Specializzazioni', 'Mosaici che conosciamo bene.')}
     {specs()}
   </section>
-  <section class="sec band-dark">
-    {sh('03 / UX design', 'Un software vale quanto è facile da usare.')}
-    <div class="who"><span></span><div><p class="big">Un software scomodo non lo usa nessuno. <span>Per questo disegniamo ogni schermata con chi la userà ogni giorno, e la proviamo prima di scrivere il codice.</span></p></div></div>
-    {ux_compare()}
-    <div style="margin-top:30px"><a class="u" href="ux-design.html">Perché la UX conta</a></div>
-  </section>
-  <div class="strip" data-goo="wave" data-cols="28" data-rows="1" data-cursor="1" aria-hidden="true"></div>
-  <section class="sec" style="padding-top:clamp(60px,8vw,100px)">
-    {sh('04 / Metodo', 'Quattro fasi, un disegno che cambia.')}
-    {mlist()}
+  <section class="sec band-dark manifesto">
+    {sh('03 / Manifesto', 'Il valore sta negli incastri.')}
+    <div class="mani">
+      <p class="big">Un tassello da solo non cambia niente. <span>Messo al posto giusto, accanto agli altri, cambia il disegno di tutta l'azienda.</span></p>
+      <div class="mani-g"><div class="g" id="maniGoo" aria-hidden="true"></div><p class="caps">Anche il nostro logo è fatto così: cinque tasselli, uno viola.</p></div>
+    </div>
   </section>
   <section class="sec">
-    {sh('05 / Chi siamo', 'Da Mottola, per le PMI.')}
-    <div class="who"><span></span><div><p class="big">Merkorn è una software house di Mottola, in provincia di Taranto. <span>Progettiamo e sviluppiamo software su misura per PMI e start up, con lo stesso team dal primo incontro all'assistenza.</span></p>
-      <div style="margin-top:30px"><a class="u" href="chi-siamo.html">Conosci il team</a></div></div></div>
-  </section>
-  <section class="sec">
-    {sh('06 / Domande', 'Software su misura, le domande più comuni.')}
+    {sh('04 / Domande', 'Software su misura, le domande più comuni.')}
     {faq(FAQ_HOME)}
   </section>
-{end('Parliamo', dark=True)}"""
-HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 6, pattern: 'cycle', cursor: true, accent: [[3, 4]] });</script>\n" + MLIST_JS
+{end('Troviamo il pezzo mancante', dark=True)}"""
+HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 6, pattern: 'cycle', cursor: true, accent: [[3, 4]] });\nGoo(document.getElementById('maniGoo'), { cols: 5, rows: 3, pattern: 'logo', cursor: true, fit: false });</script>"
 
 # ---------------------------------------------------------------- servizi
 
@@ -506,23 +498,23 @@ SERV_PROBLEMS = [
 SERV_ROWS = "".join(
     f'<div class="row"><span class="n">0{i}</span><h3>{t}</h3><div><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in tags)}</ul></div>{grid(p, 3, 3)}</div>'
     for i, ((t, d, tags), p) in enumerate(zip(SERVICES, SERV_PATTERNS), 1))
-SERVIZI = f"""{phero('Software su misura: <span>prima guardiamo come lavori</span>', "Quattro servizi, ognuno nato da un problema preciso. Puoi sceglierne uno o metterli insieme, con lo stesso team dall'inizio alla fine.", 'checker')}
+SERVIZI = f"""{phero('Software su misura: <span>il pezzo che mancava</span>', "Quattro servizi, quattro tasselli. Puoi partire da uno solo o metterli insieme: il team resta lo stesso dall'inizio alla fine.", 'checker')}
 {caption('Servizi', 'Quattro servizi', 'Tre specializzazioni', 'Un solo team')}
   <section class="sec">
-    {sh('01 / I problemi', 'Dove si blocca il software pronto.')}
+    {sh('01 / I problemi', 'Dove il mosaico si rompe.')}
     <p class="lead-stat">Secondo l'Istat, nel 2025 solo il <b>37,3%</b> delle PMI italiane ha un livello alto di digitalizzazione (<a class="u" href="https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2025/" target="_blank" rel="noopener">Imprese e ICT, dicembre 2025</a>). Spesso il motivo non è la mancanza di programmi, ma programmi che non seguono il lavoro.</p>
     {numbered(SERV_PROBLEMS)}
   </section>
   <section class="sec">
-    {sh('02 / Cosa facciamo', 'Un servizio per ogni problema, sempre le stesse persone.')}
+    {sh('02 / Cosa facciamo', 'Un tassello per ogni problema.')}
     <div class="rows" style="border-top:0">{SERV_ROWS}</div>
   </section>
   <section class="sec">
-    {sh('03 / Specializzazioni', 'Dove portiamo più esperienza.')}
+    {sh('03 / Specializzazioni', 'Mosaici che conosciamo bene.')}
     {specs()}
   </section>
   <section class="sec">
-    {sh('04 / Integrazioni', 'Ci colleghiamo ai programmi che usi già.')}
+    {sh('04 / Integrazioni', 'I pezzi che hai già restano al loro posto.')}
     {ORBIT}
     <p style="color:var(--muted);max-width:56ch;margin-top:24px">Contabilità, fatturazione elettronica, messaggi, documenti e vendite online parlano con il software. Ogni dato si scrive una volta sola.</p>
   </section>
@@ -534,7 +526,7 @@ SERVIZI = f"""{phero('Software su misura: <span>prima guardiamo come lavori</spa
 
 # ---------------------------------------------------------------- metodo
 
-METODO = f"""{phero('Come sviluppiamo un software <span>su misura</span>', 'Niente salti nel buio. Quattro fasi, e alla fine di ognuna hai in mano qualcosa di concreto da verificare.', 'drops')}
+METODO = f"""{phero('Come sviluppiamo un software <span>su misura</span>', 'Un tassello alla volta. Quattro fasi, e alla fine di ognuna hai in mano qualcosa di concreto da verificare.', 'drops')}
 {caption('Metodo', 'Quattro fasi', 'Un risultato per fase')}
   <section class="sec">
     {sh('01 / Le fasi', "Dall'analisi alle schermate.")}
@@ -575,8 +567,8 @@ PARTNER_ROWS = "".join(
 CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Siamo a Mottola, in provincia di Taranto. Un buon software si costruisce guardando il lavoro vero, non una lista di requisiti. Per questo, prima di proporre qualcosa, veniamo a vedere.', 'logo', 5, 3)}
 {caption('Chi siamo', 'Mottola', 'Taranto', 'Puglia')}
   <section class="sec">
-    {sh('01 / Missione', 'Il digitale, comprensibile e utile.')}
-    <div class="who"><span></span><p class="big">Troppi software vengono comprati e poi abbandonati. <span>Noi vogliamo il contrario: software che le persone delle PMI pugliesi usano volentieri, perché sono stati disegnati con loro e provati sul posto.</span></p></div>
+    {sh('01 / Missione', 'Far combaciare i pezzi.')}
+    <div class="who"><span></span><p class="big">Ogni azienda ha già i suoi pezzi: persone capaci, esperienza, dati. <span>Il nostro lavoro è farli combaciare, con un software disegnato insieme a chi lo userà e provato sul posto.</span></p></div>
     <ul class="facts"><li><b>2026</b>anno di fondazione, a Mottola (TA)</li><li><b>4</b>ruoli in un solo team: commerciale, project management, design, sviluppo</li><li><b>1</b>team che segue il progetto dall'analisi all'assistenza</li></ul>
   </section>
   <section class="sec">
@@ -605,7 +597,7 @@ CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Si
     </div>
   </section>
   <section class="sec">
-    {sh('05 / Partner', 'Lavoriamo con studi di cui ci fidiamo.')}
+    {sh('05 / Partner', 'Altri tasselli: gli studi con cui lavoriamo.')}
     <div class="partners">{PARTNER_ROWS}</div>
   </section>
 {end('Conosciamoci')}"""

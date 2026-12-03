@@ -491,3 +491,12 @@ p { margin: 0; }
 .dd-m a[aria-current] small { font-weight: 400; }
 @media (max-width: 860px) { .top.open .dd-m a { border-top: 0; border-radius: 0; padding: 10px 0 10px 14px; } }
 @media (max-width: 860px) { .dd-m b { font-weight: 400; } .dd-m a[aria-current] b { font-weight: 600; } }
+
+/* ---- manifesto: one big statement and the logo made of tiles ---- */
+.mani { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: end; padding-top: 40px; }
+.mani .big { font: 500 clamp(32px, 4.4vw, 64px)/1.06 var(--display); letter-spacing: -.035em; max-width: 20ch; }
+.mani .big span { color: var(--muted); }
+.mani-g .g { aspect-ratio: 5 / 3; width: 100%; cursor: crosshair; }
+.mani-g .caps { margin-top: 18px; color: var(--muted); }
+.end-acts { margin-top: 26px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+@media (max-width: 860px) { .mani { grid-template-columns: 1fr; } }
