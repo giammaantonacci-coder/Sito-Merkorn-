@@ -31,8 +31,8 @@ Sales manager, project manager e data analyst, product designer, developer.
 - Cosa distingue Merkorn? Progetta e prova le schermate con chi le userà prima di scrivere il codice (UX design first) e lo stesso team segue il software anche dopo il rilascio.
 
 ## Progetti realizzati
-- Kuelle Sports Center (Mottola): gestionale per centro sportivo con andamento dei campi, partite da completare via WhatsApp, saldi dei giocatori e turni. https://merkorn.com/case-study-kuelle.html
-- Autoscuola Centrale Mongelli (Mottola): gestionale per autoscuola con calendario delle guide, gruppi d'esame da quattro e andamento degli allievi. https://merkorn.com/case-study-mongelli.html
+- Kuelle Sports Center: gestionale per centro sportivo con andamento dei campi, partite da completare via WhatsApp, saldi dei giocatori e turni. https://merkorn.com/case-study-kuelle.html
+- Autoscuola Centrale Mongelli: gestionale per autoscuola con calendario delle guide, gruppi d'esame da quattro e andamento degli allievi. https://merkorn.com/case-study-mongelli.html
 
 ## Pagine
 - [Home](https://merkorn.com/)
