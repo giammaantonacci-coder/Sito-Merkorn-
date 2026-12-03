@@ -1,8 +1,9 @@
 /* Merkorn, invio del modulo di contatto.
-   Riceve la richiesta dal sito e la spedisce alla casella Gmail di Merkorn tramite SMTP.
+   Riceve la richiesta dal sito e la spedisce, tramite l'SMTP di Gmail, alla casella info@merkorn.com.
    Variabili d'ambiente su Vercel:
-     GMAIL_USER          indirizzo Gmail che invia e riceve (merkornsh@gmail.com)
+     GMAIL_USER          indirizzo Gmail che invia (merkornsh@gmail.com)
      GMAIL_APP_PASSWORD  password per le app creata nell'account Google
+     MAIL_TO             facoltativa: dove arrivano le richieste (predefinito info@merkorn.com)
    Senza queste variabili risponde 503 e il sito usa il servizio di riserva.
    Ogni richiesta valida entra anche nel gestionale Merkorn (cliente, trattativa e attività):
      GESTIONALE_URL    indirizzo del progetto Supabase del gestionale
@@ -12,6 +13,7 @@ const nodemailer = require('nodemailer');
 
 const FIELDS = ['Nome e cognome', 'Azienda', 'Email', 'Telefono', 'Argomento', 'Messaggio', 'Pagina'];
 const LIMITS = { 'Messaggio': 5000 };
+const INBOX = process.env.MAIL_TO || 'info@merkorn.com';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Only the site itself may post here: other origins are refused
@@ -103,7 +105,7 @@ module.exports = async function handler(req, res) {
   try {
     await mailer().sendMail({
       from: { name: 'Sito Merkorn', address: user },
-      to: user,
+      to: INBOX,
       replyTo: { name: data['Nome e cognome'], address: data['Email'] },
       subject: `Nuova richiesta dal sito: ${data['Argomento'] || 'Contatto'} (${data['Nome e cognome']})`,
       text, html,

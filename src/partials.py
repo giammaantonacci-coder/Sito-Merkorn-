@@ -1,6 +1,7 @@
-"""Parti comuni a tutte le pagine: head, navigazione, form di contatto, footer."""
+"""Parti comuni a tutte le pagine: head con SEO e consenso, navigazione, form di contatto, footer."""
 
 import hashlib
+from datetime import date
 import json
 from pathlib import Path
 
@@ -12,7 +13,7 @@ def asset(path):
     """Asset URL with a content hash, so browsers fetch the new file after every change."""
     digest = hashlib.sha1((ROOT / path).read_bytes()).hexdigest()[:10]
     return f"{path}?v={digest}"
-EMAIL = "merkornsh@gmail.com"
+EMAIL = "info@merkorn.com"
 # Google Tag Manager container. It loads only after consent to statistics cookies (see assets/consent.js).
 GTM_ID = "GTM-M62G6RPX"
 
@@ -36,17 +37,20 @@ if(/(?:^|;\\s*)mk_consent=[^;]*%%22stats%%22%%3Atrue/.test(document.cookie))wind
 LEGAL = "Merkorn S.r.l.s. · P.IVA 03494760733 · Via Carlo Alberto della Chiesa 12, 74017 Mottola (TA)"
 
 NAV = [
-    ("metodo.html", "Come lavoriamo"),
     ("servizi.html", "Servizi"),
+    ("ux-design.html", "UX design"),
+    ("metodo.html", "Metodo"),
+    ("case-study.html", "Case study"),
     ("chi-siamo.html", "Chi siamo"),
+    ("contattaci.html", "Contatti"),
 ]
 
 MARK = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'
 
 FAVICON = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 32'%3E"
-    "%3Crect width='50' height='32' rx='6' fill='%23100E13'/%3E"
-    "%3Cg fill='%239747FF'%3E%3Crect x='21' y='4' width='8' height='8' rx='2'/%3E"
+    "%3Crect width='50' height='32' rx='6' fill='%23000'/%3E"
+    "%3Cg fill='%23fff'%3E%3Crect x='21' y='4' width='8' height='8' rx='2'/%3E"
     "%3Crect x='13' y='12' width='8' height='8' rx='2'/%3E%3Crect x='29' y='12' width='8' height='8' rx='2'/%3E"
     "%3Crect x='5' y='20' width='8' height='8' rx='2'/%3E%3Crect x='37' y='20' width='8' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E"
 )
@@ -70,15 +74,15 @@ ORG = {
     # Google Business Profile: tells Google the site and the Maps listing are the same business
     "hasMap": "https://maps.app.goo.gl/npZnGgNFNNix1mri9",
     "sameAs": ["https://maps.app.goo.gl/npZnGgNFNNix1mri9"],
-    "slogan": "Software gestionale su misura per le PMI",
-    "description": "Software house di Mottola (Taranto), in Puglia, che progetta e sviluppa software gestionali su misura per piccole e medie imprese: ordini, magazzino, produzione, commesse e integrazione con la fatturazione elettronica.",
+    "slogan": "Software su misura per le PMI",
+    "description": "Software house di Mottola (Taranto), in Puglia, che progetta e sviluppa software su misura per piccole e medie imprese e start up: gestionali, portali, piattaforme web e MVP, integrati con i programmi già in uso.",
     "address": {"@type": "PostalAddress", "streetAddress": "Via Carlo Alberto della Chiesa 12", "postalCode": "74017",
                 "addressLocality": "Mottola", "addressRegion": "TA", "addressCountry": "IT"},
     "areaServed": [{"@type": "City", "name": "Taranto"}, {"@type": "City", "name": "Bari"}, {"@type": "City", "name": "Brindisi"},
                    {"@type": "City", "name": "Lecce"}, {"@type": "City", "name": "Matera"},
                    {"@type": "AdministrativeArea", "name": "Puglia"}, {"@type": "Country", "name": "Italia"}],
-    "knowsAbout": ["software gestionale su misura", "gestionale personalizzato", "ERP personalizzato", "gestionale magazzino",
-                   "gestionale produzione", "gestionale commesse", "app per consegne", "UX design", "analisi dei processi aziendali"],
+    "knowsAbout": ["software su misura", "sviluppo software", "gestionale personalizzato", "ERP personalizzato", "software MES",
+                   "portali web", "piattaforme SaaS", "UX/UI design", "MVP", "analisi dei processi aziendali"],
 }
 
 
@@ -88,7 +92,7 @@ def jsonld(path, title, description, extra=()):
         ORG,
         {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "Merkorn", "inLanguage": "it-IT", "publisher": {"@id": BASE + "/#org"}},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": description, "inLanguage": "it-IT",
-         "isPartOf": {"@id": BASE + "/#site"}, "about": {"@id": BASE + "/#org"}},
+         "isPartOf": {"@id": BASE + "/#site"}, "about": {"@id": BASE + "/#org"}, "dateModified": date.today().isoformat()},
     ]
     if path != "index.html":
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -96,6 +100,10 @@ def jsonld(path, title, description, extra=()):
             {"@type": "ListItem", "position": 2, "name": title.split(" | ")[0], "item": url}]})
     graph.extend(extra)
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
+# link preview image per page (WhatsApp, social networks); the rest use the general one
+OG = {"case-study-kuelle.html": "assets/case/og-kuelle.png", "case-study-mongelli.html": "assets/case/og-mongelli.png"}
 
 
 def head(title, description, path, extra_ld=()):
@@ -117,121 +125,84 @@ def head(title, description, path, extra_ld=()):
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/og-image.png">
+<meta property="og:image" content="{BASE}/{asset(OG.get(path, "assets/og-image.png"))}">
+<meta name="twitter:image" content="{BASE}/{asset(OG.get(path, "assets/og-image.png"))}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#08070B">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/{asset('favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="/{asset('assets/favicon-48.png')}" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/{asset('assets/apple-touch-icon.png')}">
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{asset('assets/style.css')}">
+<link rel="stylesheet" href="{asset('assets/sito.css')}">
 <script type="application/ld+json">{jsonld(path, full, description, extra_ld)}</script>
 </head>"""
 
 
 def nav(current):
-    cur = ' aria-current="page"'
-    links = "".join(
-        f'<a href="{href}"{cur if href == current else ""}>{label}</a>'
-        for href, label in NAV
-    )
+    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{l}</a>' for h, l in NAV)
     return f"""<a class="skip" href="#contenuto">Vai al contenuto</a>
-<header class="nav">
-  <div class="pill">
-    <a class="brand" href="index.html" aria-label="Merkorn, pagina iniziale">{MARK}MERKORN</a>
-    <nav class="links" id="menu" aria-label="Pagine">{links}</nav>
-    <a class="btn" href="contattaci.html"{cur if current == 'contattaci.html' else ''}><span>Contattaci</span></a>
-    <button class="menu-btn" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-  </div>
-</header>"""
+  <header class="top">
+    <a class="logo" href="index.html" aria-label="Merkorn, pagina iniziale">{MARK}Merkorn</a>
+    <nav class="caps" id="menu" aria-label="Pagine">{links}</nav>
+    <a class="btn nav-cta" href="contattaci.html"><span class="l">Prenota un appuntamento</span><span class="s">Contattaci</span></a>
+    <button class="burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header>"""
 
 
 TOPICS = [
-    "Nuovo gestionale su misura",
     "Analisi dei processi",
-    "App per reparto e consegne",
-    "Assistenza su un software esistente",
+    "Software su misura",
+    "UX/UI Design",
+    "MVP",
     "Altro",
 ]
 
 
-def contact_form(heading="Contattaci", intro=None, level="h2"):
-    intro = intro or (
-        "Raccontaci in due righe di cosa ti occupi. "
-        "Ti ricontattiamo per fissare un appuntamento."
-    )
+def contact_form():
+    """The contact form. Field names, ids and classes are what assets/sito.js and api/contact.js expect."""
     options = "".join(f"<option>{t}</option>" for t in TOPICS)
-    return f"""<section class="contact" id="contattaci" data-name="Contattaci">
-    <div class="wrap">
-      <div class="layout">
-        <div class="aside">
-          <span class="eyebrow">Contattaci</span>
-          <{level}>{heading}</{level}>
-          <p>{intro}</p>
-          <div class="mailline">
-            <div><small>Oppure scrivici a</small><output id="mail-addr">{EMAIL}</output></div>
-            <button class="copy" type="button" data-copy="mail-addr">Copia indirizzo</button>
-          </div>
+    return f"""<form class="form" novalidate aria-label="Modulo di contatto">
+        <div class="field"><label for="f-nome">Nome e cognome</label><input id="f-nome" name="nome" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+        <div class="field"><label for="f-azienda">Azienda <span>facoltativo</span></label><input id="f-azienda" name="azienda" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+        <div class="field"><label for="f-telefono">Telefono <span>facoltativo</span></label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="f-argomento">Argomento</label><select id="f-argomento" name="argomento">{options}</select></div>
+        <div class="field full"><label for="f-messaggio">Messaggio</label><textarea id="f-messaggio" name="messaggio" required placeholder="Per esempio, siamo un'azienda di produzione con dodici persone e gestiamo ordini e magazzino su fogli Excel separati."></textarea><span class="err" aria-live="polite"></span></div>
+        <label class="hp" aria-hidden="true">Non compilare questo campo<input name="_honey" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="privacy" id="f-privacy"><span>Ho letto l'<a href="privacy.html">informativa sulla privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label>
+        <div class="status" role="status" aria-live="polite"></div>
+        <div class="foot-row">
+          <span class="note">Tutti i campi sono obbligatori, salvo dove indicato.</span>
+          <button class="btn" type="submit"><span>Invia la richiesta</span></button>
         </div>
-        <form class="form" novalidate aria-label="Modulo di contatto">
-          <div class="field"><label for="f-nome">Nome e cognome</label><input id="f-nome" name="nome" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
-          <div class="field"><label for="f-azienda">Azienda <span>facoltativo</span></label><input id="f-azienda" name="azienda" autocomplete="organization"></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
-          <div class="field"><label for="f-telefono">Telefono <span>facoltativo</span></label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel"></div>
-          <div class="field full"><label for="f-argomento">Argomento</label><select id="f-argomento" name="argomento">{options}</select></div>
-          <div class="field full"><label for="f-messaggio">Messaggio</label><textarea id="f-messaggio" name="messaggio" required placeholder="Per esempio, siamo un'azienda di produzione con dodici persone e gestiamo ordini e magazzino su fogli Excel separati."></textarea><span class="err" aria-live="polite"></span></div>
-          <label class="hp" aria-hidden="true">Non compilare questo campo<input name="_honey" tabindex="-1" autocomplete="off"></label>
-          <label class="check"><input type="checkbox" name="privacy" id="f-privacy"><span>Ho letto l'<a href="privacy.html">informativa sulla privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label>
-          <div class="status" role="status" aria-live="polite"></div>
-          <div class="foot-row">
-            <span class="note">Tutti i campi sono obbligatori, salvo dove indicato.</span>
-            <button class="btn" type="submit"><span>Invia la richiesta</span></button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>"""
+      </form>"""
 
 
 def footer():
-    links = "".join(f'<a href="{h}">{l}</a>' for h, l in NAV)
-    return f"""<footer class="site-foot">
-  <div class="wrap">
-    <div class="top">
-      <nav aria-label="Pagine del sito"><a href="index.html">Home</a>{links}<a href="contattaci.html">Contattaci</a><a href="privacy.html">Privacy policy</a><a href="cookie.html">Cookie policy</a><button class="linkbtn" type="button" data-cookie-prefs>Preferenze cookie</button></nav>
-      <p>{EMAIL}</p>
-    </div>
-    <div class="bottom">
-      <a class="powered" href="index.html" aria-label="Powered by Merkorn, pagina iniziale"><small>Powered by</small>{MARK}<strong>MERKORN</strong></a>
-      <p>Software gestionale su misura per le PMI italiane, dalla Puglia</p>
-      <p class="legal">{LEGAL}</p>
-    </div>
-  </div>
-</footer>"""
+    return f"""  <footer class="foot caps">
+    <span>Merkorn S.r.l.s.</span><span>•</span><span>P.IVA 03494760733</span><span>•</span><span>Mottola (TA)</span><i></i>
+    <a href="privacy.html">Privacy</a><span>•</span><a href="cookie.html">Cookie</a><span>•</span><button class="linkbtn" type="button" data-cookie-prefs>Preferenze cookie</button><span>•</span><a href="mailto:{EMAIL}">{EMAIL}</a>
+  </footer>"""
 
 
-HUD = """<div class="hud" aria-hidden="true"><span class="pm"><i></i><i></i><i></i><i></i><i></i></span><div><b>Sezione</b><span class="hud-name">Inizio</span><small class="hud-by">powered by <strong>Merkorn</strong></small></div></div>"""
-
-
-def page(path, title, description, seed, body, form=True, scripts=(), extra_ld=()):
+def page(path, title, description, body, scripts="", extra_ld=()):
     return f"""{head(title, description, path, extra_ld)}
-<body data-seed="{seed}">
-<canvas id="sky" aria-hidden="true"></canvas>
-{nav(path)}
+<body>
+<div class="wrap">
+  {nav(path)}
 <main id="contenuto">
 {body}
-{contact_form() if form else ''}
 </main>
 {footer()}
-{HUD}
+</div>
 <script src="{asset('assets/consent.js')}" defer></script>
-<script src="{asset('assets/nebula.js')}" defer></script>
-<script src="{asset('assets/site.js')}" defer></script>
-{"".join(f'<script src="{asset(x)}" defer></script>' for x in scripts)}
+<script src="{asset('assets/sito.js')}" defer></script>
+<script src="{asset('assets/goo.js')}"></script>
+{scripts}
 </body>
 </html>
 """
