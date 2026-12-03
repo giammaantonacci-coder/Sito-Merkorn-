@@ -58,6 +58,7 @@
     let mc = 0, ac = 0; const mr = Math.floor((o.rows - 3) / 2);
     g.inMark = (c, r) => MARK.some(([a, b]) => a + mc === c && b + mr === r);
     let moving = null; // [c, r] of an accent block moved from outside (setAccent)
+    let glide = null;  // {x, y} in cell units: a violet block that slides freely over the grid (setAccentXY)
     const isAccent = (c, r, pat) => needsAccent && ((moving && moving[0] === c && moving[1] === r) || o.accent.some(([a, b]) => a + ac === c && b === r) || (pat === 'logo' && c === 2 + mc && r === mr));
     let cells = [];
     // a box wider than the grid gets extra columns, so the blocks reach both edges
@@ -102,6 +103,7 @@
         if (near) target += .5 * Math.exp(-((k.c - px) ** 2 + (k.r - py) ** 2) / 2.2);
         const acc = isAccent(k.c, k.r, pat);
         if (acc && moving) target = Math.max(target, 1.12); // the moving violet block always stays visible
+        if (glide) { const d = Math.hypot(k.c - glide.x, k.r - glide.y); if (d < 1) target *= d * d; } // blocks under the sliding one make room
         target = target < minS ? minS : target > 1.32 ? 1.32 : target;
         k.s = snap ? target : k.s + (target - k.s) * .22;
         const side = g.cell * o.fill * k.s, cx = g.ox + (k.c + .5) * g.cell, cy = g.oy + (k.r + .5) * g.cell;
@@ -109,6 +111,10 @@
         x.roundRect ? x.roundRect(cx - side / 2, cy - side / 2, side, side, side * o.radius) : x.rect(cx - side / 2, cy - side / 2, side, side);
       }
       x.fill(); // all blocks in one fill call
+      if (glide && x2) {
+        const side = g.cell * o.fill * 1.12, cx = g.ox + (glide.x + .5) * g.cell, cy = g.oy + (glide.y + .5) * g.cell;
+        x2.beginPath(); x2.roundRect ? x2.roundRect(cx - side / 2, cy - side / 2, side, side, side * o.radius) : x2.rect(cx - side / 2, cy - side / 2, side, side); x2.fill();
+      }
     };
     ready = true;
 
@@ -118,7 +124,7 @@
       raf = 0;
       if (!visible) return;
       const dt = now - last;
-      if (dt >= (scrolling && !o.scroll ? FRAME_SCROLLING : FRAME)) { if (last) clock += Math.min(dt, 100) / 1000 * o.speed; last = now; draw(clock); }
+      if (dt >= (scrolling && !o.scroll ? FRAME_SCROLLING : o.fps ? 1000 / o.fps - 1 : FRAME)) { if (last) clock += Math.min(dt, 100) / 1000 * o.speed; last = now; draw(clock); }
       raf = requestAnimationFrame(loop);
     };
     const inst = {
@@ -133,6 +139,7 @@
     return {
       setPattern(p) { pattern = p; if (!live) draw(0, true); },
       setAccent(c, r) { moving = [c, r]; if (!live && ready) draw(clock, true); },
+      setAccentXY(cx, cy) { glide = { x: cx, y: cy }; if (!live && ready) draw(clock, true); },
       get grid() { return { cols: g.cols, rows: o.rows }; },
       get pattern() { return pattern; },
     };

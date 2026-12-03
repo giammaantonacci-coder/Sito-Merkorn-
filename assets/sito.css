@@ -458,3 +458,4 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ring-step { transition: none; } }
 .end.band-dark { margin-top: clamp(90px, 11vw, 150px); padding: clamp(80px, 10vw, 130px) 0; }
+.ring-step .res { margin-top: 18px; color: var(--ink); font-size: 14px; } .ring-step .res span { color: var(--accent); }
