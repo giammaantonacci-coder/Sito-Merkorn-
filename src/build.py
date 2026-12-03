@@ -404,15 +404,15 @@ HOME = f"""  <section class="hero">
     {sh('03', 'Cosa ci guida.')}
     <div class="mani">
       <p class="big">Un buon software si nota poco. <span>Le persone lo usano, i dati sono giusti e il lavoro va avanti.</span></p>
-      <div class="mani-g"><div class="g" id="maniGoo" aria-hidden="true"></div></div>
     </div>
+    <div class="road" id="maniGoo" aria-hidden="true"></div>
   </section>
   <section class="sec">
     {sh('04', 'Domande frequenti.')}
     {faq(FAQ_HOME)}
   </section>
 {end('Parliamo del tuo progetto', dark=True)}"""
-HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 3, pattern: 'wave', cursor: true, fps: 60, oddCols: true, accent: [[2, 1]] });\nGoo(document.getElementById('maniGoo'), { cols: 5, rows: 3, pattern: 'logo', cursor: true, fit: false });</script>"
+HOME_JS = "<script>Goo(document.getElementById('heroGoo'), { cols: 5, rows: 3, pattern: 'wave', cursor: true, fps: 60, oddCols: true, accent: [[2, 1]] });\nGoo(document.getElementById('maniGoo'), { cols: 5, rows: 3, pattern: 'wave', cursor: true, fps: 60, road: { row: 1, every: 3, speed: 1.4 } });</script>"
 
 # ---------------------------------------------------------------- servizi
 

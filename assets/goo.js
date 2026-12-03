@@ -51,7 +51,7 @@
     const layer = () => { const c = document.createElement('canvas'); c.style.cssText = 'position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none'; c.style.filter = `url(#${id})`; el.appendChild(c); return c; };
     const cv = layer(), x = cv.getContext('2d');
     // the violet block sits on its own layer so its colour stays clean; only grids that can show it get one
-    const needsAccent = o.accent.length > 0 || o.pattern === 'logo' || o.pattern === 'cycle' || o.movingAccent;
+    const needsAccent = o.accent.length > 0 || o.pattern === 'logo' || o.pattern === 'cycle' || o.movingAccent || o.road;
     const cv2 = needsAccent ? layer() : null, x2 = cv2 && cv2.getContext('2d');
 
     const g = { cols: o.cols, rows: o.rows, cell: 10, ox: 0, oy: 0 };
@@ -99,6 +99,7 @@
       x.beginPath();
       for (const k of cells) {
         if (o.hole && o.hole(k.c, k.r, g)) continue; // cells left empty, e.g. behind a text
+        if (o.road && k.r === o.road.row) continue;    // the road row is kept free for the moving violet blocks
         let target = fn(k.c, k.r, t, g);
         if (near) target += .5 * Math.exp(-((k.c - px) ** 2 + (k.r - py) ** 2) / 2.2);
         const acc = isAccent(k.c, k.r, pat);
@@ -111,6 +112,17 @@
         x.roundRect ? x.roundRect(cx - side / 2, cy - side / 2, side, side, side * o.radius) : x.rect(cx - side / 2, cy - side / 2, side, side);
       }
       x.fill(); // all blocks in one fill call
+      if (o.road && x2) { // violet blocks travelling left to right along one row
+        const { row, every = 3, speed = 1.4 } = o.road, n = Math.ceil((g.cols + every) / every), span = n * every, side = g.cell * o.fill * 1.05; // span is a multiple of the gap, so the spacing never breaks
+        const cy = g.oy + (row + .5) * g.cell;
+        x2.beginPath();
+        for (let k = 0; k < n; k++) {
+          const pos = ((k * every + t * speed) % span) - every / 2, cx = g.ox + (pos + .5) * g.cell;
+          if (cx < -side || cx > w + side) continue;
+          x2.roundRect ? x2.roundRect(cx - side / 2, cy - side / 2, side, side, side * o.radius) : x2.rect(cx - side / 2, cy - side / 2, side, side);
+        }
+        x2.fill();
+      }
       if (glide && x2) {
         const side = g.cell * o.fill * 1.12, cx = g.ox + (glide.x + .5) * g.cell, cy = g.oy + (glide.y + .5) * g.cell;
         x2.beginPath(); x2.roundRect ? x2.roundRect(cx - side / 2, cy - side / 2, side, side, side * o.radius) : x2.rect(cx - side / 2, cy - side / 2, side, side); x2.fill();

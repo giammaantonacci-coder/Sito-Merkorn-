@@ -545,3 +545,6 @@ p { margin: 0; }
 /* home opening: a low band of three rows of moving blocks */
 .hero .panel { aspect-ratio: auto; height: clamp(150px, 19vw, 260px); }
 @media (max-width: 860px) { .hero .panel { height: 130px; } }
+/* manifesto: a band like the opening one, with violet blocks travelling along the middle row */
+.road { height: clamp(150px, 19vw, 260px); margin-top: clamp(40px, 6vw, 70px); cursor: crosshair; }
+@media (max-width: 860px) { .road { height: 130px; } }
