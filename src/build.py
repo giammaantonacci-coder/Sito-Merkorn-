@@ -90,11 +90,6 @@ FAQ_SERVIZI = [
     ("Potete importare i dati da Excel o dal vecchio programma?", "Sì. Importiamo anagrafiche, articoli e storici, dopo averli ripuliti da doppioni ed errori."),
     ("Cosa succede dopo il rilascio?", "Il software lo segue lo stesso team che l'ha costruito, con assistenza e aggiornamenti."),
 ]
-FAQ_METODO = [
-    ("Quanto costa un software su misura?", "Dipende da quante aree deve seguire. Dopo l'analisi ricevi un preventivo diviso per fasi: sai cosa paghi e cosa ricevi, prima di iniziare."),
-    ("Quanto tempo serve?", "Rilasciamo un pezzo alla volta, quindi le prime parti le usi già durante il progetto. La durata complessiva la fissiamo dopo l'analisi, nero su bianco."),
-    ("Quando conviene rispetto a un programma pronto?", "Quando accanto al programma torna fuori il foglio Excel. Se ti basta un programma pronto, te lo diciamo."),
-]
 
 
 def faq_ld(items):
@@ -144,27 +139,6 @@ def faq(items):
         for i, (q, a) in enumerate(items, 1)) + "</div>"
 
 
-def method(with_results):
-    steps = ""
-    for i, (t, d, pat, res) in enumerate(PHASES, 1):
-        r = f'<p style="margin-top:18px;color:var(--ink)"><span style="color:var(--accent)">Risultato</span> · {res}</p>' if with_results else ""
-        steps += f'<div data-pat="{pat}" data-n="0{i}"><b>Fase 0{i}</b><h3>{t}</h3><p>{d}</p>{r}</div>'
-    return f"""<div class="split">
-      <div class="sticky"><div class="g" id="stickyGoo" aria-hidden="true"></div><div class="caption caps" aria-hidden="true"><span>Fase</span><span id="patLabel">01</span><i></i><span>Merkorn</span></div></div>
-      <div class="steps">{steps}</div>
-    </div>"""
-
-
-# the method grid follows the phase in view, and keeps moving while the page scrolls
-METHOD_JS = """<script>
-(() => {
-  const box = document.getElementById('stickyGoo'); if (!box || !window.Goo) return;
-  const g = Goo(box, { cols: 7, rows: 7, pattern: 'mosaic', cursor: true, scroll: true });
-  const steps = [...document.querySelectorAll('[data-pat]')], label = document.getElementById('patLabel');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { g.setPattern(e.target.dataset.pat); steps.forEach(s => s.classList.toggle('on', s === e.target)); if (label) label.textContent = e.target.dataset.n; } }), { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach(s => io.observe(s));
-})();
-</script>"""
 
 # ---------------------------------------------------------------- case study
 
@@ -403,26 +377,6 @@ UX = f"""{phero('UX design: il software <span>che si capisce da solo</span>', "U
 {end('Progettiamolo insieme')}"""
 
 
-def mlist(with_results=False):
-    """The method as a list with giant numbers: the phase being read lights up, the grid beside it changes drawing."""
-    rows = "".join(f"""<div class="mrow{' on' if i == 0 else ''}" data-pat="{pat}">
-        <div class="mrow-n">0{i + 1}</div>
-        <div class="mrow-t"><h3>{t}</h3><p>{d}</p>{f'<p class="res"><span>Risultato</span> · {res}</p>' if with_results else ''}</div>
-      </div>""" for i, (t, d, pat, res) in enumerate(PHASES))
-    return f"""<div class="mlist">
-      <div class="mrows">{rows}</div>
-      <div class="mside"><div class="g" id="mGoo" aria-hidden="true"></div></div>
-    </div>"""
-
-MLIST_JS = """<script>
-(() => {
-  const box = document.getElementById('mGoo'); if (!box || !window.Goo) return;
-  const g = Goo(box, { cols: 7, rows: innerWidth <= 860 ? 3 : 7, pattern: 'mosaic', cursor: true, scroll: true, fps: 60 });
-  const rows = [...document.querySelectorAll('.mrow')];
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { rows.forEach(r => r.classList.toggle('on', r === e.target)); g.setPattern(e.target.dataset.pat); } }), { rootMargin: '-45% 0px -45% 0px' });
-  rows.forEach(r => io.observe(r));
-})();
-</script>"""
 
 # ---------------------------------------------------------------- home
 
@@ -488,6 +442,11 @@ def orbit():
 ORBIT = orbit()
 
 SERV_PATTERNS = ["rings", "checker", "diag", "drops"]
+HIGHLIGHT = [
+    ("Progettazione", "Partiamo dalle persone che useranno il software, non da una lista di requisiti. Seguiamo il lavoro vero e disegniamo una struttura che lo rispetta, senza imporre abitudini nuove."),
+    ("UX/UI design", "Niente bozzetti da approvare e basta: costruiamo prototipi cliccabili e li proviamo con il tuo team. Quello che non funziona si corregge prima di scrivere il codice."),
+    ("Sviluppo", "Rilasciamo un pezzo alla volta e ogni pezzo viene provato da chi lo userà. Quando il software va in uso, chi lavora ogni giorno lo ha già messo alla prova."),
+]
 SERV_PROBLEMS = [
     ("Il programma non segue il tuo lavoro", "Un software pronto impone i suoi passaggi. Le differenze le coprono le persone, a mano, ogni giorno."),
     ("Excel accanto al programma", "Quello che il programma non sa fare finisce in un file Excel. Dopo un anno i numeri veri stanno lì, non nel software."),
@@ -506,48 +465,37 @@ SERVIZI = f"""{phero('Software su misura: <span>il pezzo che mancava</span>', "Q
     {numbered(SERV_PROBLEMS)}
   </section>
   <section class="sec">
-    {sh('02 / Cosa facciamo', 'Un tassello per ogni problema.')}
+    {sh('02 / Cosa facciamo', 'Quattro servizi. Ognuno risolve un problema preciso.')}
     <div class="rows" style="border-top:0">{SERV_ROWS}</div>
   </section>
   <section class="sec">
-    {sh('03 / Specializzazioni', 'Mosaici che conosciamo bene.')}
+    {sh('03 / In evidenza', 'Progettazione, UX/UI design, sviluppo.')}
+    <div class="cols" style="--c:3">{''.join(f'<div><span class="caps">0{i}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(HIGHLIGHT, 1))}</div>
+  </section>
+  <section class="sec band-dark">
+    {sh('04 / Perché la UX conta', 'Un software vale quanto è facile da usare.')}
+    <div class="who"><span></span><div><p class="big">Un software scomodo non lo usa nessuno. <span>Per questo disegniamo ogni schermata con chi la userà ogni giorno, e la proviamo prima di scrivere il codice.</span></p></div></div>
+    {ux_compare()}
+    <div style="margin-top:30px"><a class="u" href="ux-design.html">Scopri come lavoriamo sulla UX</a></div>
+  </section>
+  <section class="sec">
+    {sh('05 / Specializzazioni', 'Mosaici che conosciamo bene.')}
     {specs()}
   </section>
   <section class="sec">
-    {sh('04 / Integrazioni', 'I pezzi che hai già restano al loro posto.')}
+    {sh('06 / Integrazioni', 'I pezzi che hai già restano al loro posto.')}
     {ORBIT}
     <p style="color:var(--muted);max-width:56ch;margin-top:24px">Contabilità, fatturazione elettronica, messaggi, documenti e vendite online parlano con il software. Ogni dato si scrive una volta sola.</p>
   </section>
   <section class="sec">
-    {sh('05 / Domande', 'Domande sui nostri servizi.')}
+    {sh('07 / Domande', 'Domande sui nostri servizi.')}
     {faq(FAQ_SERVIZI)}
   </section>
 {end('Iniziamo')}"""
 
 # ---------------------------------------------------------------- metodo
 
-METODO = f"""{phero('Come sviluppiamo un software <span>su misura</span>', 'Un tassello alla volta. Quattro fasi, e alla fine di ognuna hai in mano qualcosa di concreto da verificare.', 'drops')}
-{caption('Metodo', 'Quattro fasi', 'Un risultato per fase')}
-  <section class="sec">
-    {sh('01 / Le fasi', "Dall'analisi alle schermate.")}
-    {mlist(True)}
-  </section>
-  <div class="strip" data-goo="diag" data-cols="28" data-rows="1" data-cursor="1" aria-hidden="true"></div>
-  <section class="sec" style="padding-top:clamp(60px,8vw,100px)">
-    {sh('02 / Principi', 'Quattro regole per ogni schermata.')}
-    <div class="four">
-      <div>{grid('logo', 5, 3, cls='ico')}<h3>I numeri che contano, in primo piano</h3><p>Apri la schermata e sai subito come sta andando, senza cercare.</p></div>
-      <div>{grid('checker', 3, 3, cls='ico')}<h3>Tutto in un unico posto</h3><p>Ordini, magazzino e fatture si parlano. Ogni dato si scrive una volta sola.</p></div>
-      <div>{grid('rings', 3, 3, cls='ico')}<h3>Chiaro al primo sguardo</h3><p>Quello che richiede attenzione si nota prima di tutto il resto.</p></div>
-      <div>{grid('breathe', 3, 3, cls='ico')}<h3>Solo quello che ti serve</h3><p>Ogni funzione deve guadagnarsi il suo posto. Il resto toglie spazio.</p></div>
-    </div>
-    <div style="margin-top:30px"><a class="u" href="ux-design.html">Perché la UX conta</a></div>
-  </section>
-  <section class="sec">
-    {sh('03 / Domande', 'Tempi e costi, senza sorprese.')}
-    {faq(FAQ_METODO)}
-  </section>
-{end('Cominciamo')}"""
+
 
 # ---------------------------------------------------------------- chi siamo
 
@@ -651,15 +599,12 @@ E404_JS = "<script>Goo(document.getElementById('lostGoo'), { cols: 6, rows: 6, p
 
 # path, <title>, meta description, body, scripts, structured data
 PAGES = [
-    ("index.html", "Software su misura per PMI e start up | Merkorn",
+    ("index.html", "Software progettati per crescere con la tua azienda",
      "Merkorn è una software house in Puglia che progetta e sviluppa software su misura: gestionali, portali, piattaforme web e MVP, partendo da come lavori.",
      HOME, HOME_JS, [faq_ld(FAQ_HOME)]),
     ("ux-design.html", "UX/UI design per software su misura | Merkorn",
      "Perché la UX conta in un software: meno errori, formazione più breve, più tempo per il lavoro vero. Come la progettiamo con chi lo userà.",
      UX, "", [faq_ld(FAQ_UX)]),
-    ("metodo.html", "Come sviluppiamo un software su misura | Merkorn",
-     "Il metodo Merkorn per sviluppare software su misura: analisi dei processi, moduli collaudati, componenti su misura e interfacce semplici da usare.",
-     METODO, MLIST_JS, [faq_ld(FAQ_METODO)]),
     ("servizi.html", "Software su misura, UX/UI design e MVP | Merkorn",
      "Analisi dei processi, software su misura, UX/UI design e MVP. Specializzazioni in industria, digitalizzazione d'impresa e start up.",
      SERVIZI, "", SERVICES_LD + [faq_ld(FAQ_SERVIZI)]),

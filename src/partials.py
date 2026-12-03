@@ -42,7 +42,6 @@ NAV = [
     ("Cosa facciamo", [
         ("servizi.html", "Servizi", "Analisi, software su misura, UX/UI, MVP"),
         ("ux-design.html", "UX design", "Perché un software deve essere facile"),
-        ("metodo.html", "Metodo", "Le quattro fasi di ogni progetto"),
     ]),
     ("case-study.html", "Case study"),
     ("chi-siamo.html", "Chi siamo"),
@@ -110,7 +109,7 @@ OG = {"case-study-kuelle.html": "assets/case/og-kuelle.png", "case-study-mongell
 
 
 def head(title, description, path, extra_ld=()):
-    full = title if SITE in title else f"{title} | {SITE}"
+    full = title if SITE in title or path == "index.html" else f"{title} | {SITE}"  # the home keeps its own title, exactly as written
     url = BASE + "/" + ("" if path == "index.html" else path)
     return f"""<!doctype html>
 <html lang="it">

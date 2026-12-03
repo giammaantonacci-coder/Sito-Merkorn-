@@ -13,11 +13,10 @@
 - Digitalizzazione d'impresa: software magazzino, business suite, ticketing, automazione processi
 - Start up: MVP, mockup, app mobile, GTM software, SaaS
 
-## Metodo in quattro fasi
-1. Analisi del processo: si studia come lavora l'azienda
-2. Fondamenta riusabili: moduli collaudati per anagrafiche, permessi, stampe e contabilità
-3. Componenti su misura: commesse, documenti di trasporto, consegne
-4. Interfaccia: una schermata per ogni attività
+## Come lavora
+1. Progettazione: si parte dalle persone che useranno il software e dal lavoro vero
+2. UX/UI design: prototipi cliccabili provati con il team del cliente prima dello sviluppo
+3. Sviluppo: rilasci a pezzi, ognuno provato da chi lo userà
 
 ## Team
 Sales manager, project manager e data analyst, product designer, developer.
@@ -44,7 +43,6 @@ Sales manager, project manager e data analyst, product designer, developer.
 - [Home](https://merkorn.com/)
 - [Servizi e specializzazioni](https://merkorn.com/servizi.html)
 - [UX design](https://merkorn.com/ux-design.html)
-- [Metodo](https://merkorn.com/metodo.html)
 - [Case study](https://merkorn.com/case-study.html)
 - [Chi siamo](https://merkorn.com/chi-siamo.html)
 - [Contatti](https://merkorn.com/contattaci.html)

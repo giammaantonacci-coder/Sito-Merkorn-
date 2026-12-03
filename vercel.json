@@ -44,6 +44,16 @@
       "source": "/(digitale-spiegato.*)",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/metodo",
+      "destination": "/servizi.html",
+      "permanent": true
+    },
+    {
+      "source": "/metodo.html",
+      "destination": "/servizi.html",
+      "permanent": true
     }
   ]
 }
