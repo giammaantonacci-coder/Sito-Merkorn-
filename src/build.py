@@ -423,7 +423,7 @@ HOME = f"""  <section class="hero">
     {sh('02 / Specializzazioni', 'Dove portiamo più esperienza.')}
     {specs()}
   </section>
-  <section class="sec">
+  <section class="sec band-dark">
     {sh('03 / UX design', 'Un software vale quanto è facile da usare.')}
     <div class="who"><span></span><div><p class="big">Un software scomodo non lo usa nessuno. <span>Per questo disegniamo ogni schermata con chi la userà ogni giorno, e la proviamo prima di scrivere il codice.</span></p></div></div>
     {ux_compare()}
