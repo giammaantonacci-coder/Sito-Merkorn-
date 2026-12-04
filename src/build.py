@@ -439,7 +439,7 @@ PARTNER_ROWS = "".join(
     f'<a class="u" href="{url}" target="_blank" rel="noopener">Visita il sito di {name}</a></div>{grid("rings", 3, 3)}</article>'
     for name, field, desc, tags, url in PARTNERS)
 
-CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Un buon software si costruisce guardando il lavoro vero, non una lista di requisiti. Per questo, prima di proporre qualcosa, veniamo a vedere.', 'logo', 5, 3)}
+CHI = f"""{phero('Siamo <span>Merkorn.</span>', 'Una software house che progetta e sviluppa software su misura, con un solo team dall\'analisi all\'assistenza.', 'logo', 5, 3)}
 {caption('Chi siamo', 'Merkorn', 'Software su misura')}
   <section class="sec chi">
     {sh('01', 'Missione.')}
