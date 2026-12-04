@@ -563,3 +563,13 @@ p { margin: 0; }
 .road { height: clamp(120px, 14vw, 190px); }
 @media (max-width: 860px) { .road { height: 105px; } }
 .lead-p { margin: 34px auto 0; max-width: 56ch; text-align: center; font: 500 clamp(20px, 2.2vw, 28px)/1.35 var(--display); letter-spacing: -.02em; }
+
+/* ---- about page, everything on the centre axis ---- */
+.chi .facts { justify-items: center; text-align: center; margin-left: 0 !important; }
+.chi .facts li { border-left: 0; padding-left: 0; max-width: 26ch; }
+.chi .team > div { text-align: center; } .chi .team .g { margin-inline: auto; } .chi .team p { margin-inline: auto; max-width: 30ch; }
+.chi .layers > div { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 10px; }
+.chi .layers .g { width: min(100%, 360px); }
+/* page openings: blocks the same size as on the home */
+.phero .g { height: clamp(150px, 19vw, 260px); }
+@media (max-width: 860px) { .phero .g { height: 130px; } }

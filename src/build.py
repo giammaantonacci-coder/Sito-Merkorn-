@@ -441,13 +441,17 @@ PARTNER_ROWS = "".join(
 
 CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Un buon software si costruisce guardando il lavoro vero, non una lista di requisiti. Per questo, prima di proporre qualcosa, veniamo a vedere.', 'logo', 5, 3)}
 {caption('Chi siamo', 'Merkorn', 'Software su misura')}
-  <section class="sec">
-    {sh('01 / Missione', 'Software che restano in uso.')}
-    <div class="who"><span></span><p class="big">Molti software vengono comprati e poi lasciati da parte. <span>Noi li disegniamo con chi li userà e li proviamo sul posto, prima di consegnarli.</span></p></div>
+  <section class="sec chi">
+    {sh('01', 'Missione.')}
+    <p class="lead-p">Costruire software che si adattano all'azienda, ne ottimizzano i processi e crescono insieme a lei.</p>
     <ul class="facts"><li><b>2026</b>anno di fondazione</li><li><b>4</b>ruoli in un solo team: commerciale, project management, design, sviluppo</li><li><b>1</b>team che segue il progetto dall'analisi all'assistenza</li></ul>
   </section>
-  <section class="sec">
-    {sh('02 / Il team', 'Le persone che seguono il tuo progetto.')}
+  <section class="sec chi">
+    {sh('02', 'Visione.')}
+    <p class="lead-p">Diventare un punto di riferimento in Puglia per la digitalizzazione delle imprese e per l'arrivo dell'intelligenza artificiale.</p>
+  </section>
+  <section class="sec chi">
+    {sh('03', 'Il team.')}
     <div class="team">
       <div>{grid('breathe', 3, 3)}<h3>Sales manager</h3><p>Il tuo primo contatto. Viene in azienda, ascolta e ti porta una proposta con tempi e costi scritti.</p></div>
       <div>{grid('rings', 3, 3)}<h3>Project manager e data analyst</h3><p>Traduce le tue esigenze in requisiti chiari e ti tiene aggiornato su ogni passo del progetto.</p></div>
@@ -455,25 +459,13 @@ CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Un
       <div>{grid('mosaic', 3, 3)}<h3>Developer</h3><p>Scrive il software, lo collega ai programmi che usi già e lo segue anche dopo il rilascio.</p></div>
     </div>
   </section>
-  <section class="sec">
-    {sh('03 / Come costruiamo', 'Fondamenta riusabili, superficie su misura.')}
+  <section class="sec chi">
+    {sh('04', 'Come costruiamo.')}
     <div class="layers">
       <div><b>Livello 03</b><div><strong>Le tue schermate</strong><span>Disegnate su come lavori.</span></div>{grid('logo', 5, 3)}</div>
       <div><b>Livello 02</b><div><strong>Componenti su misura</strong><span>Le funzioni specifiche della tua azienda.</span></div>{grid('wave', 8, 2)}</div>
       <div><b>Livello 01</b><div><strong>Moduli collaudati</strong><span>La base solida da cui partire.</span></div>{grid('checker', 8, 2)}</div>
     </div>
-  </section>
-  <section class="sec">
-    {sh('04 / Impegni', 'Tre promesse, nero su bianco.')}
-    <div class="three">
-      <div><h3>Esempi veri, non teorie</h3><p>Ogni proposta parte da situazioni già viste in altre aziende, con soluzioni che hanno già funzionato.</p></div>
-      <div><h3>Tempi e costi scritti prima</h3><p>Durata e costo di ogni fase li concordiamo prima di iniziare. Niente sorprese a metà strada.</p></div>
-      <div><h3>Lo stesso team, anche dopo</h3><p>Chi scrive il software lo segue nel tempo. Non sparisce dopo la consegna.</p></div>
-    </div>
-  </section>
-  <section class="sec">
-    {sh('05 / Partner', 'Gli studi con cui lavoriamo.')}
-    <div class="partners">{PARTNER_ROWS}</div>
   </section>
 {end('Conosciamoci')}"""
 
