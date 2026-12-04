@@ -444,7 +444,6 @@ CHI = f"""{phero('Una software house che <span>prima viene a vedere</span>', 'Un
   <section class="sec chi">
     {sh('01', 'Missione.')}
     <p class="lead-p">Costruire software che si adattano all'azienda, ne ottimizzano i processi e crescono insieme a lei.</p>
-    <ul class="facts"><li><b>2026</b>anno di fondazione</li><li><b>4</b>ruoli in un solo team: commerciale, project management, design, sviluppo</li><li><b>1</b>team che segue il progetto dall'analisi all'assistenza</li></ul>
   </section>
   <section class="sec chi">
     {sh('02', 'Visione.')}
